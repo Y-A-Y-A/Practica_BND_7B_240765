@@ -1,0 +1,1400 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Bitácora interactiva del 2.º Congreso Internacional NEXT UTXJ 2026 en tema azul oscuro.">
+<title>Mi ruta NEXT 2026 · Línea de tiempo interactiva</title>
+<style>
+:root{
+  --navy:#0f294a;
+  --navy-d:#08172c;
+  --navy-m:#193e6b;
+  --sky:#38bdf8;
+  --sky-d:#0284c7;
+  --ink:#0f1d2e;
+  --muted:#5c6e82;
+  --line:#dce5ef;
+  --surface:#ffffff;
+  --wash:#f2f6fa;
+  --radius:18px;
+  --shadow:0 16px 40px rgba(8,23,44,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:#eef3f8;
+  color:var(--ink);
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:3px solid rgba(56,189,248,.45);
+  outline-offset:2px;
+}
+
+.outer{max-width:1300px;margin:auto;padding:0 28px}
+.nav{background:#fff;border-bottom:1px solid #dde6f0}
+.navinner{display:flex;align-items:center;justify-content:space-between;min-height:78px;gap:20px}
+.navbrand{display:flex;gap:12px;align-items:center}
+.brandmark{
+  width:38px;height:38px;border-radius:13px;
+  background:linear-gradient(140deg,var(--navy) 49%,var(--sky-d) 50%);
+  position:relative;
+}
+.brandmark:after{
+  content:"N";position:absolute;inset:0;display:grid;place-items:center;
+  font-size:23px;color:#fff;font-weight:900;
+}
+.brandtitle{font-weight:850;letter-spacing:-.045em;font-size:18px;color:var(--navy-d)}
+.brandsub{display:block;font-weight:600;letter-spacing:.08em;color:#74879b;font-size:9.5px;margin-top:2px}
+.navright{display:flex;align-items:center;gap:13px}
+.textbutton{border:0;background:transparent;color:var(--navy);font-size:12px;font-weight:750}
+.textbutton:hover{color:var(--sky-d)}
+.tagdemo{
+  border:1px solid #bfd7f2;background:#eef6ff;color:var(--navy);
+  border-radius:999px;padding:8px 11px;font-size:10px;font-weight:800;letter-spacing:.04em;
+}
+
+.hero{
+  background:linear-gradient(111deg,#061224 0%,#0f294a 68%,#173b68 100%);
+  color:#fff;overflow:hidden;position:relative;
+}
+.hero:before{
+  content:"";position:absolute;border:1px solid rgba(255,255,255,.12);
+  height:620px;width:620px;border-radius:50%;right:-190px;top:-395px;
+  box-shadow:0 0 0 80px rgba(255,255,255,.03),0 0 0 155px rgba(255,255,255,.015);
+}
+.hero:after{
+  content:"";position:absolute;bottom:-10px;right:33%;width:320px;height:190px;
+  background:radial-gradient(ellipse,rgba(56,189,248,.22),transparent 68%);
+  pointer-events:none;
+}
+.heroinner{
+  display:grid;grid-template-columns:minmax(0,1fr) 220px;
+  align-items:start;gap:30px;padding-top:54px;padding-bottom:58px;
+  position:relative;z-index:1;
+}
+.eyebrow{
+  display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;
+  letter-spacing:.14em;text-transform:uppercase;color:#cde4fc;
+}
+.tinyline{display:inline-block;width:27px;height:2px;background:var(--sky)}
+.hero h1{
+  font-size:clamp(37px,4vw,61px);letter-spacing:-.052em;line-height:1.03;
+  margin:20px 0 17px;max-width:740px;font-weight:800;
+}
+.hero h1 span{color:var(--sky)}
+.hero p{color:#d8e9fa;max-width:670px;line-height:1.6;font-size:14px;margin:0}
+.heroinfo{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.heroinfo span{
+  border:1px solid rgba(255,255,255,.22);padding:8px 12px;border-radius:999px;
+  font-size:11px;color:#fff;display:inline-flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.08);
+}
+.herologo{
+  background:#fff;padding:12px;border-radius:16px;margin-top:5px;
+  box-shadow:0 17px 50px rgba(0,0,0,.22);text-align:center;
+}
+.logo-badge{
+  background:linear-gradient(135deg,var(--navy-d),var(--navy-m));
+  color:#fff;border-radius:11px;padding:16px 10px;font-weight:800;
+}
+.logo-badge small{display:block;color:var(--sky);letter-spacing:.12em;font-size:9px;margin-bottom:4px}
+.logo-badge strong{font-size:20px;letter-spacing:-.03em}
+.logo-badge span{display:block;font-size:10px;color:#cbdcf0;margin-top:4px}
+
+.content{position:relative;margin-top:-23px;padding-bottom:45px}
+
+.introgrid{display:grid;grid-template-columns:1.1fr 1.4fr;gap:16px;margin-top:8px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.profile{padding:25px}
+.kicker{font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--sky-d);margin-bottom:10px}
+.profile h2,.commitment h2{font-size:22px;letter-spacing:-.04em;margin:0 0 8px;color:var(--navy-d)}
+.profile p,.commitment p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+.profileline{display:flex;align-items:center;gap:12px;margin:22px 0 18px}
+.avatar{
+  height:48px;width:48px;border-radius:16px;background:#e1effe;
+  display:grid;place-items:center;color:var(--navy);font-size:15px;font-weight:900;flex:none;
+}
+.profileline strong{font-size:14px;color:var(--navy-d)}
+.profileline small{font-size:11px;color:#62758a;display:block;margin-top:5px}
+.panelactions{display:flex;gap:8px;flex-wrap:wrap}
+
+.btn{
+  display:inline-flex;justify-content:center;align-items:center;gap:8px;
+  padding:10px 14px;border-radius:10px;font-size:12px;font-weight:750;
+  text-decoration:none;border:1px solid transparent;
+  transition:transform .15s,background .15s,box-shadow .15s;white-space:nowrap;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{color:#fff;background:var(--navy);box-shadow:0 7px 16px rgba(15,41,74,.2)}
+.btn.primary:hover{background:var(--navy-d)}
+.btn.soft{border-color:#cde3f7;color:var(--sky-d);background:#eff7ff}
+.btn.light{background:#fff;border-color:#d7e2ed;color:#2c4157}
+.btn.sm{padding:7px 10px;font-size:11px;border-radius:8px}
+.btn svg{height:15px;width:15px;flex:none}
+
+.commitment{
+  padding:25px;display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;
+}
+.commitment:before{
+  content:"↗";font-size:220px;font-weight:200;color:#eaf3fc;
+  position:absolute;right:-13px;top:-87px;pointer-events:none;
+}
+.commitment>*{position:relative}
+.commitment h2{font-size:23px}
+.goalquote{
+  margin-top:20px;font-size:17px;line-height:1.55;color:#153254;
+  letter-spacing:-.01em;font-weight:630;max-width:640px;
+}
+.goalbottom{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:18px}
+.goalbottom span{font-size:11px;color:#62758a}
+.goalbottom strong{color:var(--sky-d)}
+
+.statrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0 30px}
+.stat{padding:19px 23px;display:flex;align-items:center;gap:18px}
+.statnum{font-size:34px;font-weight:830;letter-spacing:-.065em;color:var(--navy)}
+.stattext{font-size:11px;color:#6b7d91;line-height:1.5;font-weight:600}
+.stattext strong{display:block;font-size:12px;color:var(--navy-d)}
+
+.sectiontop{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:36px 0 20px}
+.sectiontop h2{font-size:28px;letter-spacing:-.05em;margin:6px 0 4px;color:var(--navy-d)}
+.sectiontop p{font-size:12px;color:var(--muted);margin:0}
+.sectionbuttons{display:flex;gap:8px;flex-wrap:wrap}
+
+.workspace{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
+.sidebar{position:sticky;top:20px;display:flex;flex-direction:column;gap:15px}
+.sidebox{padding:22px 20px}
+.sidetitle{font-size:12px;font-weight:850;letter-spacing:-.01em;margin-bottom:15px;color:var(--navy-d)}
+.dayfilters{display:flex;flex-direction:column;gap:4px}
+.daybtn{
+  width:100%;background:transparent;border:0;color:#55687d;
+  display:flex;align-items:center;justify-content:space-between;text-align:left;
+  padding:11px 12px;border-radius:9px;font-size:12px;font-weight:680;
+}
+.daybtn:hover{background:#f0f6fc}
+.daybtn.selected{background:#e6f2fc;color:var(--navy-d);font-weight:800}
+.count{font-size:10px;font-weight:820;background:#e4edf6;border-radius:15px;padding:3px 8px;color:#4f657d}
+.daybtn.selected .count{color:#fff;background:var(--navy)}
+.sidediv{height:1px;background:#e6edf5;margin:20px 0}
+.sidebarlabel{font-size:11px;color:#63778c;font-weight:700;margin-bottom:8px}
+.typefilter{
+  width:100%;border:1px solid #d4e0ec;color:#2c4157;border-radius:10px;
+  background:#fff;padding:11px;font-size:12px;
+}
+.legenditem{display:flex;gap:10px;align-items:center;margin-top:13px;font-size:11.5px;color:#55687d}
+.dot{display:block;height:9px;width:9px;border-radius:50%;flex:none}
+.dot.navy{background:var(--navy)}
+.dot.sky{background:var(--sky-d)}
+
+.timeline{min-width:0;position:relative;padding-left:35px;padding-bottom:12px}
+.timeline:before{
+  content:"";position:absolute;top:26px;bottom:28px;left:15px;width:2px;
+  background:linear-gradient(180deg,var(--sky-d),#b7d3ee 80%,transparent);
+}
+.daygroup{margin-bottom:19px}
+.daylabel{display:flex;align-items:center;gap:13px;margin:0 0 16px 0;position:relative}
+.daylabel:before{
+  content:"";position:absolute;left:-27px;width:12px;height:12px;
+  border:3px solid var(--sky-d);border-radius:50%;background:#fff;
+  box-shadow:0 0 0 5px #e3f1fd;box-sizing:border-box;
+}
+.daylabel strong{font-size:14px;color:var(--navy-d);letter-spacing:-.02em}
+.daylabel em{font-size:10px;font-style:normal;color:#73869b;text-transform:uppercase;letter-spacing:.1em;font-weight:800}
+.daylabel .separator{width:1px;height:13px;background:#cedae7}
+
+.eventcard{
+  background:#fff;border:1px solid #dae4ee;border-radius:16px;
+  margin:0 0 13px;box-shadow:0 8px 23px rgba(10,31,58,.045);
+  position:relative;overflow:visible;
+}
+.eventcard:before{
+  content:"";position:absolute;width:10px;height:10px;border-radius:50%;
+  background:#fff;border:3px solid var(--navy);left:-27px;top:28px;box-sizing:border-box;
+}
+.eventcard:after{
+  content:"";position:absolute;width:18px;height:1px;background:#b3cde6;left:-18px;top:33px;
+}
+.eventhead{padding:21px 24px 18px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.eventtitle{font-size:17px;font-weight:800;line-height:1.35;letter-spacing:-.026em;margin:9px 0 10px;max-width:665px;color:var(--navy-d)}
+.metadata{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.typepill,.timepill,.imgpill{
+  font-size:10px;display:inline-flex;align-items:center;gap:5px;
+  font-weight:760;border-radius:6px;padding:5px 8px;
+}
+.typepill.conferencia-magistral{background:#e4effb;color:var(--navy)}
+.typepill.taller{background:#e0f4fe;color:var(--sky-d)}
+.timepill{background:#f0f4f8;color:#4f6378}
+.imgpill{background:#eaf4fe;color:#0b5d91;border:1px solid #cde4fa}
+
+.presenter{display:flex;align-items:center;gap:7px;color:#5d7085;font-size:11.5px;margin-top:8px}
+.presenter b{color:var(--navy-d);font-weight:750}
+.presenter svg{height:15px;width:15px}
+
+.eventthumb-wrap{width:140px;flex:none}
+.eventthumb{
+  width:140px;height:86px;border-radius:11px;object-fit:cover;
+  border:1px solid #d6e3f0;background:#eef5fc;display:block;
+}
+.eventthumb-fallback{
+  width:140px;height:86px;border-radius:11px;
+  border:1px dashed #b9d2ea;background:#f3f8fd;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#38618c;font-size:10px;font-weight:750;text-align:center;padding:6px;
+}
+
+.refl{padding:0 24px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.reflcell{border-radius:11px;padding:18px 18px;min-width:0;min-height:140px;background:#f6f9fc;border:1px solid #e5edf5}
+.reflcell:nth-child(1){background:#f2f6fb;border-color:#dce6f2}
+.reflcell:nth-child(2){background:#eef7fe;border-color:#d4eafc}
+.reflcell:nth-child(3){background:#f4f8fb;border-color:#dfe9f3}
+.refltag{text-transform:uppercase;letter-spacing:.085em;font-size:9.5px;font-weight:900;color:var(--navy);margin-bottom:10px}
+.reflcell:nth-child(2) .refltag{color:var(--sky-d)}
+.reflcell:nth-child(3) .refltag{color:#35587d}
+.refltext{font-size:12.5px;line-height:1.75;color:#2e4156;overflow-wrap:anywhere;white-space:pre-line}
+
+.cardfooter{
+  border-top:1px solid #e8eff6;padding:11px 24px;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.cardfooter small{color:#7c8fa3;font-size:10px}
+.cardlinks{display:flex;align-items:center;gap:14px}
+.linkbtn{font-size:11px;font-weight:780;color:var(--sky-d);background:none;border:0;padding:3px}
+.linkbtn.remove{color:#be123c}
+.linkbtn:hover{text-decoration:underline}
+.collapsed .refl{display:none}
+
+.empty{
+  background:#fff;border:1px dashed #b4cde4;border-radius:14px;
+  text-align:center;padding:52px 30px;color:#5d7186;
+}
+.empty svg{width:46px;height:46px;color:#8bb9e3}
+.empty h3{color:var(--navy-d);font-size:18px}
+.empty p{font-size:13px;line-height:1.6}
+
+.footer{margin-top:22px;background:#fff;border-top:1px solid #dde6f0}
+.footerinner{text-align:center;padding:25px 12px 23px}
+.footer p{color:#76889c;font-size:10.5px;line-height:1.6;margin:8px auto 12px;max-width:860px}
+.footer-tag{
+  display:inline-block;background:#eef5fc;color:var(--navy);
+  border:1px solid #d1e3f5;border-radius:999px;padding:6px 14px;
+  font-size:10px;font-weight:800;letter-spacing:.06em;
+}
+
+.modal{
+  position:fixed;inset:0;background:rgba(6,18,36,.68);
+  backdrop-filter:blur(4px);display:grid;place-items:center;z-index:30;padding:20px;
+}
+.modal[hidden]{display:none}
+.dialog{
+  background:#fff;width:min(680px,100%);max-height:min(92vh,1000px);
+  overflow:auto;border-radius:19px;box-shadow:0 35px 100px rgba(6,18,36,.38);
+}
+.dialogwide{width:min(760px,100%)}
+.dialoghead{
+  padding:24px 27px 19px;display:flex;justify-content:space-between;gap:15px;
+  border-bottom:1px solid #e4ecf4;
+}
+.dialoghead h2{font-size:24px;letter-spacing:-.035em;margin:4px 0 4px;color:var(--navy-d)}
+.dialoghead p{font-size:12px;color:#6c7f94;margin:0;line-height:1.5}
+.close{
+  border:0;background:#f0f5fa;color:#4f6378;height:34px;width:34px;
+  border-radius:8px;font-size:22px;flex:none;
+}
+.dialogbody{padding:22px 27px 25px}
+.dialogfoot{
+  padding:17px 27px;background:#f5f9fc;border-top:1px solid #e5edf5;
+  display:flex;justify-content:flex-end;gap:9px;
+}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.field:last-child{margin-bottom:0}
+.field label{font-size:12px;font-weight:820;color:var(--navy-d)}
+.field .help{font-size:10.5px;color:#6e8196;line-height:1.4}
+.field input,.field textarea,.field select,.searchfield{
+  width:100%;border:1px solid #cfdde9;background:#fff;border-radius:10px;
+  padding:11px 13px;color:var(--navy-d);font-size:13px;
+}
+.field textarea{resize:vertical;min-height:105px;line-height:1.55}
+.fields2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.selectiontools{display:flex;gap:10px;margin-bottom:15px}
+.catalog{display:flex;flex-direction:column;gap:8px;max-height:390px;overflow:auto;padding-right:4px}
+.catalogitem{
+  display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;
+  border:1px solid #e1e9f2;padding:13px 14px;border-radius:11px;
+}
+.catalogitem:hover{border-color:#7cb8ea;background:#f7fbff}
+.catalogitem h3{font-size:12.5px;line-height:1.4;margin:6px 0;color:var(--navy-d)}
+.catalogitem p{font-size:10.5px;color:#66788d;line-height:1.4;margin:0}
+.catalogitem button:disabled{
+  background:#eef3f8;color:#8fa0b3;cursor:default;border:1px solid #dce5ef;box-shadow:none;
+}
+.selectday{width:170px}
+
+.toast{
+  position:fixed;bottom:24px;right:25px;background:var(--navy-d);color:#fff;
+  border-radius:10px;padding:13px 17px;box-shadow:0 15px 45px rgba(6,18,36,.3);
+  z-index:50;font-size:12px;font-weight:730;animation:popup .2s ease-out;
+}
+.toast[hidden]{display:none}
+@keyframes popup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:900px){
+  .heroinner{grid-template-columns:1fr 160px}
+  .workspace{grid-template-columns:185px minmax(0,1fr);gap:15px}
+  .refl{grid-template-columns:1fr}
+  .introgrid{grid-template-columns:1fr 1fr}
+  .stat{padding:18px}
+  .hero h1{font-size:46px}
+}
+@media(max-width:660px){
+  .outer{padding:0 17px}
+  .navinner{min-height:70px}
+  .navright .textbutton{display:none}
+  .tagdemo{font-size:9px}
+  .heroinner{grid-template-columns:1fr;padding-top:35px;padding-bottom:45px}
+  .hero h1{font-size:37px}
+  .hero p{font-size:13px}
+  .herologo{position:absolute;top:24px;right:17px;width:96px;padding:6px;opacity:.96}
+  .eyebrow{max-width:65%;font-size:9px}
+  .heroinfo{margin-top:22px}
+  .introgrid{grid-template-columns:1fr}
+  .profile,.commitment{padding:21px}
+  .statrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .stat{display:block;padding:14px 10px}
+  .statnum{font-size:28px}
+  .stattext{font-size:9px}
+  .stattext strong{font-size:10px}
+  .sectiontop{align-items:flex-start;flex-direction:column}
+  .sectiontop h2{font-size:24px}
+  .workspace{grid-template-columns:minmax(0,1fr);min-width:0}
+  .sidebar{position:static;min-width:0;width:100%}
+  .timeline{max-width:100%;min-width:0}
+  .sidebox{padding:15px;min-width:0}
+  .dayfilters{flex-direction:row;overflow-x:auto;max-width:100%;min-width:0;width:100%}
+  .daybtn{flex:none;min-width:88px;padding:9px;font-size:10px}
+  .sidebar .sidediv,.sidebar .legenditem,.sidebar .sidehint,.sidebar .sidebarlabel,.sidebar .typefilter{display:none}
+  .timeline{padding-left:26px}
+  .timeline:before{left:10px}
+  .daylabel:before{left:-22px}
+  .eventcard:before{left:-21px}
+  .eventcard:after{left:-12px;width:12px}
+  .eventhead{padding:18px 15px;grid-template-columns:1fr}
+  .eventthumb-wrap,.eventthumb,.eventthumb-fallback{width:100%;height:110px}
+  .eventtitle{font-size:15px}
+  .refl{padding:0 15px 15px}
+  .cardfooter{padding:10px 15px}
+  .dialoghead,.dialogbody,.dialogfoot{padding-left:19px;padding-right:19px}
+  .selectiontools{flex-direction:column}
+  .selectday{width:100%}
+  .fields2{grid-template-columns:1fr}
+  .catalogitem{grid-template-columns:1fr}
+  .toast{left:18px;right:18px;bottom:15px}
+}
+
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff}
+  .outer{max-width:none;padding:0 24px}
+  .nav,.sectionbuttons,.panelactions,.sidebar,.cardlinks,.cardfooter,.modal,.toast{display:none!important}
+  .hero{background:#fff;color:var(--navy-d);border-bottom:4px solid var(--navy)}
+  .hero:before,.hero:after{display:none}
+  .hero h1{color:var(--navy);font-size:34px;margin:10px 0}
+  .hero h1 span{color:var(--sky-d)}
+  .hero p{color:#4b5e73}
+  .eyebrow{color:var(--navy)}
+  .heroinner{padding:14px 0 21px}
+  .herologo{border:1px solid #dce6f0;box-shadow:none}
+  .heroinfo span{color:#3c5066;border-color:#c8d8e8}
+  .content{margin:0;padding-bottom:0}
+  .introgrid{margin:16px 0;gap:12px}
+  .panel,.eventcard{box-shadow:none}
+  .profile,.commitment{padding:15px}
+  .goalquote{font-size:13px;margin-top:8px}
+  .profileline{margin:8px 0}
+  .statrow{margin:10px 0;gap:10px}
+  .stat{padding:10px 15px}
+  .statnum{font-size:23px}
+  .sectiontop{margin:17px 0}
+  .sectiontop h2{font-size:21px}
+  .workspace{display:block}
+  .timeline{padding-left:30px}
+  .eventcard{break-inside:avoid;margin-bottom:11px}
+  .eventhead{padding:13px 16px 8px}
+  .eventtitle{font-size:14px;margin:7px 0}
+  .refl{display:grid!important;padding:0 16px 16px;gap:10px}
+  .reflcell{padding:11px}
+  .refltext{font-size:10px}
+  .refltag{font-size:8px}
+  .daygroup{break-before:auto}
+  .daylabel{break-after:avoid}
+  .footer{margin-top:10px}
+  .footerinner{padding:10px 0}
+  @page{size:A4;margin:12mm}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="outer navinner">
+    <div class="navbrand">
+      <div class="brandmark" aria-hidden="true"></div>
+      <div>
+        <span class="brandtitle">Mi ruta NEXT</span>
+        <span class="brandsub">PROGRAMA Y BITÁCORA · 2026</span>
+      </div>
+    </div>
+    <div class="navright">
+      <span class="tagdemo">TEMA AZUL OSCURO</span>
+      <button class="textbutton" id="resetTop">↻ Restaurar programa</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="outer heroinner">
+    <div>
+      <div class="eyebrow"><span class="tinyline"></span> 2.º CONGRESO INTERNACIONAL NEXT UTXJ 2026</div>
+      <h1>Mi ruta de <span>aprendizaje.</span></h1>
+      <p>Horario, tipo de actividad, nombre y ponente del Congreso NEXT 2026 en tema azul oscuro, con imágenes asignadas como <strong>conferencia_1</strong> en adelante y reflexiones completadas.</p>
+      <div class="heroinfo">
+        <span>◷ &nbsp; 23–27 noviembre 2026</span>
+        <span>▣ &nbsp; 22 actividades</span>
+        <span>◌ &nbsp; Xicotepec, Puebla</span>
+      </div>
+    </div>
+    <div class="herologo">
+      <div class="logo-badge">
+        <small>UTXJ · 2026</small>
+        <strong>NEXT</strong>
+        <span>Congreso Internacional</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="outer content">
+  <div class="introgrid">
+    <section class="panel profile">
+      <div class="kicker">01 / Participante</div>
+      <h2>Mi experiencia en NEXT</h2>
+      <p>Datos del asistente</p>
+      <div class="profileline">
+        <div class="avatar" id="initials"><img src="img/fotoperfil.jpg" alt=""></div>
+        <div>
+          <strong id="profileName">Dara Gomez Santos</strong>
+          <small id="profileDetail">Tecnologías de la Información</small>
+        </div>
+      </div>
+      <div class="panelactions">
+        <button class="btn light" id="editProfile">✎ &nbsp;Editar datos</button>
+      </div>
+    </section>
+
+    <section class="panel commitment">
+      <div>
+        <div class="kicker">02 / Proyección</div>
+        <h2>Mi compromiso después del congreso</h2>
+        <div class="goalquote" id="globalGoal"></div>
+      </div>
+      <div class="goalbottom">
+        <span>Meta personal · <strong id="globalGoalDate"></strong></span>
+        <button class="btn soft sm" id="editGoal">✎ &nbsp;Editar compromiso</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="statrow">
+    <div class="panel stat"><div class="statnum" id="statEvents">0</div><div class="stattext"><strong>Actividades</strong> en la lista</div></div>
+    <div class="panel stat"><div class="statnum" id="statDays">0</div><div class="stattext"><strong>Días</strong> de congreso</div></div>
+    <div class="panel stat"><div class="statnum" id="statGoals">0</div><div class="stattext"><strong>Metas</strong> anotadas</div></div>
+  </div>
+
+  <div class="sectiontop">
+    <div>
+      <div class="kicker">03 / Cronograma</div>
+      <h2>Horario, tipo, nombre y ponente</h2>
+      <p>Cada actividad incluye su imagen (<code>conferencia_1</code>, <code>conferencia_2</code>, ...) y lo que me interesó, metas y conclusiones.</p>
+    </div>
+    <div class="sectionbuttons">
+      <button class="btn light" id="importBtn">↥ Importar</button>
+      <button class="btn light" id="exportBtn">↧ Guardar datos</button>
+      <button class="btn light" id="printBtn">▤ Imprimir / PDF</button>
+      <button class="btn primary" id="addBtn">＋ Agregar actividad</button>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="panel sidebox">
+        <div class="sidetitle">Filtrar por día</div>
+        <nav id="dayFilters" class="dayfilters" aria-label="Filtrar actividades por fecha"></nav>
+        <div class="sidediv"></div>
+        <div class="sidebarlabel">Tipo de actividad</div>
+        <select id="kindFilter" class="typefilter" aria-label="Filtrar por tipo">
+          <option value="all">Todos los tipos</option>
+          <option value="Conferencia Magistral">Conferencia Magistral</option>
+          <option value="Taller">Taller</option>
+        </select>
+        <div class="sidediv"></div>
+        <div class="legenditem"><i class="dot navy"></i> Conferencia Magistral</div>
+        <div class="legenditem"><i class="dot sky"></i> Taller</div>
+      </div>
+    </aside>
+
+    <section class="timeline" id="timeline" aria-live="polite"></section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="outer footerinner">
+    <p>2.º Congreso Internacional NEXT UTXJ 2026 · Tema azul oscuro · Imágenes: <code>conferencia_1</code> a <code>conferencia_22</code>.</p>
+    <span class="footer-tag">UTXJ · 2026</span>
+  </div>
+</footer>
+
+<!-- Modal Perfil -->
+<div class="modal" id="profileModal" hidden>
+  <div class="dialog">
+    <div class="dialoghead">
+      <div>
+        <div class="kicker">Participante</div>
+        <h2>Editar datos</h2>
+        <p>Actualiza tu nombre, carrera y carpeta de imágenes.</p>
+      </div>
+      <button class="close" data-close="profileModal" aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="dialogbody">
+      <div class="field">
+        <label for="inName">Nombre</label>
+        <input id="inName" type="text">
+      </div>
+      <div class="field">
+        <label for="inDetail">Carrera / Programa</label>
+        <input id="inDetail" type="text">
+      </div>
+      <div class="field">
+        <label for="inImgFolder">Carpeta de imágenes (opcional)</label>
+        <input id="inImgFolder" type="text" placeholder="Ej. ./img/">
+        <span class="help">Si lo dejas vacío, buscará <code>conferencia_1.jpg</code>, <code>conferencia_2.jpg</code>, etc. en la misma carpeta.</span>
+      </div>
+    </div>
+    <div class="dialogfoot">
+      <button class="btn light" data-close="profileModal">Cancelar</button>
+      <button class="btn primary" id="saveProfile">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Compromiso -->
+<div class="modal" id="goalModal" hidden>
+  <div class="dialog">
+    <div class="dialoghead">
+      <div>
+        <div class="kicker">Proyección</div>
+        <h2>Editar compromiso</h2>
+        <p>Define tu meta principal al terminar el congreso.</p>
+      </div>
+      <button class="close" data-close="goalModal" aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="dialogbody">
+      <div class="field">
+        <label for="inGlobalGoal">Compromiso</label>
+        <textarea id="inGlobalGoal"></textarea>
+      </div>
+      <div class="field">
+        <label for="inGlobalDate">Fecha objetivo</label>
+        <input id="inGlobalDate" type="text">
+      </div>
+    </div>
+    <div class="dialogfoot">
+      <button class="btn light" data-close="goalModal">Cancelar</button>
+      <button class="btn primary" id="saveGoal">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Catálogo -->
+<div class="modal" id="addModal" hidden>
+  <div class="dialog dialogwide">
+    <div class="dialoghead">
+      <div>
+        <div class="kicker">Catálogo</div>
+        <h2>Agregar actividad</h2>
+        <p>Selecciona una actividad del programa o crea una nueva.</p>
+      </div>
+      <button class="close" data-close="addModal" aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="dialogbody">
+      <div class="selectiontools">
+        <input id="searchCatalog" class="searchfield" type="search" placeholder="Buscar por nombre, ponente o imagen...">
+        <select id="filterCatalogDay" class="typefilter selectday" aria-label="Filtrar catálogo por día">
+          <option value="all">Todos los días</option>
+          <option value="2026-11-23">Lun 23 nov</option>
+          <option value="2026-11-24">Mar 24 nov</option>
+          <option value="2026-11-25">Mié 25 nov</option>
+          <option value="2026-11-26">Jue 26 nov</option>
+          <option value="2026-11-27">Vie 27 nov</option>
+        </select>
+      </div>
+      <div class="catalog" id="catalogList"></div>
+      <div class="sidediv"></div>
+      <button class="btn soft" id="openCustomBtn">＋ Crear actividad personalizada</button>
+    </div>
+    <div class="dialogfoot">
+      <button class="btn light" data-close="addModal">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Editar / Crear -->
+<div class="modal" id="editModal" hidden>
+  <div class="dialog">
+    <div class="dialoghead">
+      <div>
+        <div class="kicker">Actividad</div>
+        <h2 id="editModalTitle">Editar actividad</h2>
+        <p>Horario, tipo, nombre, ponente, imagen y reflexiones.</p>
+      </div>
+      <button class="close" data-close="editModal" aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="dialogbody">
+      <div class="field">
+        <label for="evTitle">Nombre</label>
+        <input id="evTitle" type="text">
+      </div>
+      <div class="fields2">
+        <div class="field">
+          <label for="evKind">Tipo</label>
+          <select id="evKind">
+            <option value="Conferencia Magistral">Conferencia Magistral</option>
+            <option value="Taller">Taller</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="evImgKey">Imagen</label>
+          <input id="evImgKey" type="text" placeholder="Ej. conferencia_1">
+        </div>
+      </div>
+      <div class="fields2">
+        <div class="field">
+          <label for="evDate">Día</label>
+          <select id="evDate">
+            <option value="2026-11-23">Lunes 23 de Noviembre 2026</option>
+            <option value="2026-11-24">Martes 24 de Noviembre 2026</option>
+            <option value="2026-11-25">Miércoles 25 de Noviembre 2026</option>
+            <option value="2026-11-26">Jueves 26 de Noviembre 2026</option>
+            <option value="2026-11-27">Viernes 27 de Noviembre 2026</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="evTime">Horario</label>
+          <input id="evTime" type="text" placeholder="Ej. 09:00">
+        </div>
+      </div>
+      <div class="field">
+        <label for="evPresenter">Ponente</label>
+        <input id="evPresenter" type="text">
+      </div>
+      <div class="field">
+        <label for="evConclusion">Conclusión</label>
+        <textarea id="evConclusion"></textarea>
+      </div>
+      <div class="field">
+        <label for="evInterest">Lo que me interesó</label>
+        <textarea id="evInterest"></textarea>
+      </div>
+      <div class="field">
+        <label for="evGoal">Meta personal</label>
+        <textarea id="evGoal"></textarea>
+      </div>
+    </div>
+    <div class="dialogfoot">
+      <button class="btn light" data-close="editModal">Cancelar</button>
+      <button class="btn primary" id="saveEventBtn">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Importar -->
+<div class="modal" id="importModal" hidden>
+  <div class="dialog">
+    <div class="dialoghead">
+      <div>
+        <div class="kicker">Respaldo</div>
+        <h2>Importar JSON</h2>
+        <p>Pega un respaldo JSON para restaurarlo.</p>
+      </div>
+      <button class="close" data-close="importModal" aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="dialogbody">
+      <div class="field">
+        <label for="importArea">JSON</label>
+        <textarea id="importArea"></textarea>
+      </div>
+    </div>
+    <div class="dialogfoot">
+      <button class="btn light" data-close="importModal">Cancelar</button>
+      <button class="btn primary" id="confirmImport">Importar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const STORAGE_KEY = "next2026_ruta_azul_completo_v2";
+
+const DAYS = {
+  "2026-11-23": { short: "Lun 23 nov", full: "Lunes 23 de Noviembre 2026", tag: "Día 1" },
+  "2026-11-24": { short: "Mar 24 nov", full: "Martes 24 de Noviembre 2026", tag: "Día 2" },
+  "2026-11-25": { short: "Mié 25 nov", full: "Miércoles 25 de Noviembre 2026", tag: "Día 3" },
+  "2026-11-26": { short: "Jue 26 nov", full: "Jueves 26 de Noviembre 2026", tag: "Día 4" },
+  "2026-11-27": { short: "Vie 27 nov", full: "Viernes 27 de Noviembre 2026", tag: "Día 5" }
+};
+
+const PROGRAM = [
+  {
+    id: "c1", imgKey: "conferencia_1", kind: "Conferencia Magistral", date: "2026-11-23", time: "09:00",
+    title: "De las Palabras a la Inteligencia Artificial: PLN en Español",
+    presenter: "Dr. Victor Giovanni Morales Trujillo",
+    interest: "Cómo se adaptan los modelos de lenguaje a las particularidades morfológicas, sintácticas y regionales del español.",
+    goal: "Experimentar con tokenización, embeddings y tareas básicas de PLN en español en un pequeño proyecto práctico.",
+    conclusion: "El procesamiento del lenguaje natural en español requiere datos bien curados y evaluación específica para evitar perder matices del idioma."
+  },
+  {
+    id: "c2", imgKey: "conferencia_2", kind: "Conferencia Magistral", date: "2026-11-23", time: "10:00",
+    title: "Innovación digital con Inteligencia Artificial responsable e inclusiva: sesgos algorítmicos, transparencia y representación equitativa",
+    presenter: "Dra. Yenny Villuendas-Rey",
+    interest: "El impacto real de los sesgos en los conjuntos de datos y la necesidad de auditar modelos antes de desplegarlos.",
+    goal: "Revisar el balance y origen de mis datos de entrenamiento antes de construir cualquier modelo predictivo.",
+    conclusion: "Una innovación tecnológica sólida no solo mide precisión técnica, sino también equidad, explicabilidad y responsabilidad social."
+  },
+  {
+    id: "c3", imgKey: "conferencia_3", kind: "Conferencia Magistral", date: "2026-11-23", time: "11:00",
+    title: "No se acabó el futuro: cómo trabajar con IA, LLMs y agentes sin quedarte atrás",
+    presenter: "Mtra. Erika Vilches González",
+    interest: "La evolución desde simples consultas a LLMs hacia agentes capaces de ejecutar flujos y usar herramientas.",
+    goal: "Integrar un flujo de trabajo asistido por LLMs con criterios claros de verificación en mis prácticas de desarrollo.",
+    conclusion: "Quienes aprovechan mejor estas herramientas combinan criterio técnico, diseño de flujos y validación constante de resultados."
+  },
+  {
+    id: "c4", imgKey: "conferencia_4", kind: "Conferencia Magistral", date: "2026-11-23", time: "13:00",
+    title: "Hackeando Mentes: La ingeniería Social y su impacto en México",
+    presenter: "MGTI Ricardo Luis Ignacio Sánchez",
+    interest: "Cómo los atacantes explotan la confianza, la urgencia y las costumbres cotidianas más que una falla técnica.",
+    goal: "Aplicar verificación en doble canal y buenas prácticas de seguridad digital en mi entorno personal y académico.",
+    conclusion: "La prevención en ingeniería social depende de la concientización continua y de hábitos firmes de verificación."
+  },
+  {
+    id: "c5", imgKey: "conferencia_5", kind: "Conferencia Magistral", date: "2026-11-23", time: "14:00",
+    title: "Ask Me Anything: Pregunta lo que quieras a un Ex-Googler y emprendedor en IA Responsable",
+    presenter: "Dr. Héctor Manuel Pérez Urbina",
+    interest: "La perspectiva de llevar soluciones de IA desde la investigación o la gran industria hacia el emprendimiento responsable.",
+    goal: "Enfocar mis ideas de proyecto en resolver problemas reales con alcance medible y sostenibilidad ética.",
+    conclusion: "Construir productos confiables exige claridad en el problema, rigor técnico y decisiones alineadas con el usuario."
+  },
+  {
+    id: "c6", imgKey: "conferencia_6", kind: "Conferencia Magistral", date: "2026-11-23", time: "15:00",
+    title: "IA en entornos de desarrollo reales",
+    presenter: "I.S.C Irving Jahir Ramírez Flores",
+    interest: "Los retos de integrar IA en sistemas ya existentes: latencia, costos, mantenimiento y control de versiones.",
+    goal: "Documentar límites, dependencias y pruebas de regresión cuando incorpore funciones de IA en aplicaciones.",
+    conclusion: "En producción, la confiabilidad, el costo operativo y la mantenibilidad pesan tanto como el modelo elegido."
+  },
+  {
+    id: "c7", imgKey: "conferencia_7", kind: "Conferencia Magistral", date: "2026-11-23", time: "16:00",
+    title: "Multimodal Architecture for Mobile Robot Navigation Combining Natural Language Commands and Learning from Demonstration",
+    presenter: "Mtro. Alexander Agudelo Cardenas",
+    interest: "La unión entre instrucciones en lenguaje natural, percepción multimodal y aprendizaje por demostración en robótica móvil.",
+    goal: "Profundizar en cómo se conectan la percepción sensorial, la planificación y las instrucciones de alto nivel.",
+    conclusion: "La robótica multimodal avanza al combinar señales diversas del entorno con formas naturales de interacción humana."
+  },
+  {
+    id: "c8", imgKey: "conferencia_8", kind: "Conferencia Magistral", date: "2026-11-23", time: "17:00",
+    title: "Análisis de datos para la toma de decisiones estratégicas",
+    presenter: "Dra. Lesly Katherin Herrera Riveros",
+    interest: "Cómo transformar datos dispersos en indicadores accionables que respalden decisiones estratégicas.",
+    goal: "Definir métricas claras y visualizaciones directas antes de analizar cualquier conjunto de datos.",
+    conclusion: "Los datos cobran valor real cuando responden preguntas concretas y orientan acciones con evidencia."
+  },
+  {
+    id: "c9", imgKey: "conferencia_9", kind: "Conferencia Magistral", date: "2026-11-24", time: "09:30",
+    title: "Qué nadie robe tu sonrisa",
+    presenter: "Francisco Xavier Callejas Ramírez",
+    interest: "El enfoque humano, la actitud positiva y la resiliencia frente a las presiones del estudio y el trabajo.",
+    goal: "Mantener el equilibrio personal, el buen ánimo y el propósito en los momentos de mayor carga académica.",
+    conclusion: "La actitud y el bienestar emocional sostienen el crecimiento continuo a lo largo de toda la formación."
+  },
+  {
+    id: "c10", imgKey: "conferencia_10", kind: "Conferencia Magistral", date: "2026-11-25", time: "09:00",
+    title: "Análisis de la marcha humana basado en inteligencia artificial y ambientes virtuales",
+    presenter: "Dr. Juan Carlos González Islas",
+    interest: "La combinación de simulación en ambientes virtuales e inteligencia artificial para estudiar el movimiento humano.",
+    goal: "Explorar cómo las simulaciones y el análisis de movimiento apoyan aplicaciones en salud y rehabilitación.",
+    conclusion: "La convergencia entre entornos virtuales e IA abre herramientas precisas para evaluar y apoyar la movilidad humana."
+  },
+  {
+    id: "c11", imgKey: "conferencia_11", kind: "Conferencia Magistral", date: "2026-11-25", time: "09:50",
+    title: "Estado Actual de la Inteligencia Artificial",
+    presenter: "Dr. Felix Agustín Castro Espinoza",
+    interest: "El panorama general de los avances actuales de la IA y las áreas donde aporta mayor valor práctico.",
+    goal: "Mantenerme actualizado con fundamentos sólidos para no depender solo de tendencias pasajeras.",
+    conclusion: "Entender los fundamentos de la IA permite discernir mejor qué técnica conviene aplicar en cada escenario."
+  },
+  {
+    id: "c12", imgKey: "conferencia_12", kind: "Conferencia Magistral", date: "2026-11-25", time: "10:40",
+    title: "Conectar, proteger y evolucionar: seguridad informática en la era de la inteligencia artificial",
+    presenter: "Ing. Sergio Cruz Molina",
+    interest: "Las nuevas superficies de riesgo y amenazas que surgen cuando se conectan más sistemas y se usa IA.",
+    goal: "Aplicar principio de mínimo privilegio, gestión segura de credenciales y validación de entradas en mis desarrollos.",
+    conclusion: "La evolución tecnológica exige incorporar la seguridad desde el diseño y no como un parche final."
+  },
+  {
+    id: "c13", imgKey: "conferencia_13", kind: "Conferencia Magistral", date: "2026-11-25", time: "12:00",
+    title: "Machine Learning: aplicaciones en la salud",
+    presenter: "Dra. Abril Valeria Uriarte Arcia",
+    interest: "Cómo los modelos de Machine Learning ayudan a detectar patrones y apoyar procesos en el sector salud.",
+    goal: "Investigar la importancia de la calidad clínica de los datos y la validación rigurosa en modelos de salud.",
+    conclusion: "En salud, la exactitud y la trazabilidad de los modelos son fundamentales para respaldar decisiones de apoyo."
+  },
+  {
+    id: "c14", imgKey: "conferencia_14", kind: "Conferencia Magistral", date: "2026-11-25", time: "12:50",
+    title: "La transición hacia el diagnóstico Médico Aumentado por IA",
+    presenter: "Dr. Antonio Alarcón Paredes",
+    interest: "El concepto de diagnóstico aumentado, donde la IA asiste al especialista en lugar de reemplazar su criterio.",
+    goal: "Comprender cómo se diseñan sistemas de apoyo a la decisión que respetan el juicio profesional.",
+    conclusion: "El diagnóstico aumentado potencia la observación y el análisis clínico cuando trabaja en equipo con el especialista."
+  },
+
+  {
+    id: "c15", imgKey: "conferencia_15", kind: "Taller", date: "2026-11-26", time: "07:00",
+    title: "Conociendo BigQuery y SQL en la nube",
+    presenter: "Ing. Angel Ivan Perez Morales",
+    interest: "La agilidad para consultar grandes volúmenes de datos usando SQL sobre una plataforma analítica en la nube.",
+    goal: "Practicar consultas SQL analíticas y estructuración de tablas en BigQuery para mis proyectos de datos.",
+    conclusion: "Dominar SQL en la nube facilita analizar grandes conjuntos de datos de manera escalable y eficiente."
+  },
+  {
+    id: "c16", imgKey: "conferencia_16", kind: "Conferencia Magistral", date: "2026-11-27", time: "09:00",
+    title: "EL FRENÓN",
+    presenter: "Duilio Jared Carrillo González",
+    interest: "El mensaje directo sobre detenerse a reflexionar, ajustar el rumbo y tomar decisiones con conciencia.",
+    goal: "Hacer pausas periódicas para evaluar si mis hábitos diarios me acercan a mis metas reales.",
+    conclusion: "A veces frenar a tiempo es necesario para corregir dirección y avanzar con mayor claridad."
+  },
+  {
+    id: "c17", imgKey: "conferencia_17", kind: "Conferencia Magistral", date: "2026-11-27", time: "10:30",
+    title: "IA- ¿tú sabes ?",
+    presenter: "L.S.C.A. Raúl Eduardo Gonzalez Argote",
+    interest: "La invitación a cuestionar qué sabemos realmente sobre IA más allá de los titulares o lugares comunes.",
+    goal: "Verificar conceptos técnicos por mi cuenta antes de darlos por sentados en charlas o proyectos.",
+    conclusion: "Tener claridad conceptual evita confusiones y mejora la forma de explicar y aplicar la tecnología."
+  },
+  {
+    id: "c18", imgKey: "conferencia_18", kind: "Conferencia Magistral", date: "2026-11-27", time: "11:10",
+    title: "Copilotos en el Aula: Código, Algoritmos y el Futuro de la Educación con IA",
+    presenter: "Ing. Fernando Alberto Aguilar Cano",
+    interest: "Cómo utilizar copilotos en el aprendizaje de programación sin delegar la comprensión de los algoritmos.",
+    goal: "Usar asistentes de código como apoyo para aprender y depurar, escribiendo y comprendiendo la lógica por mí mismo.",
+    conclusion: "Los copilotos son mejores aliados cuando refuerzan el razonamiento algorítmico en lugar de sustituirlo."
+  },
+  {
+    id: "c19", imgKey: "conferencia_19", kind: "Conferencia Magistral", date: "2026-11-27", time: "12:45",
+    title: "¿De qué escuela vienes?",
+    presenter: "I.T.I.C Rodolfo J. Cuevas Cabrera",
+    interest: "El orgullo de origen y la responsabilidad que implica representar la formación recibida en la UTXJ.",
+    goal: "Demostrar preparación, ética y compromiso en cada espacio académico, proyecto o práctica profesional.",
+    conclusion: "Nuestro origen académico se refleja en la calidad de nuestro trabajo y en nuestra forma de actuar."
+  },
+  {
+    id: "c20", imgKey: "conferencia_20", kind: "Conferencia Magistral", date: "2026-11-27", time: "13:30",
+    title: "Del Código al Dato: Construyendo la Tecnología del Futuro",
+    presenter: "Ing. Uriel Arturo Leal Romero",
+    interest: "La relación estrecha entre escribir buen código y gestionar adecuadamente los datos que alimentan los sistemas.",
+    goal: "Cuidar tanto la arquitectura del código como el modelado y flujo de datos en mis desarrollos.",
+    conclusion: "Construir tecnología duradera requiere integrar buen código con una gestión ordenada y confiable de los datos."
+  },
+  {
+    id: "c21", imgKey: "conferencia_21", kind: "Conferencia Magistral", date: "2026-11-27", time: "14:15",
+    title: "Más Allá del Producto: Personas, Procesos e Innovación",
+    presenter: "I.T.I.C. Edith Calva Pacheco",
+    interest: "Cómo la innovación depende de las personas que colaboran y de los procesos que hacen viable un proyecto.",
+    goal: "Mejorar la organización, comunicación y seguimiento de procesos en los equipos de trabajo en los que participe.",
+    conclusion: "Un buen producto nace de personas alineadas y procesos claros que sostienen la innovación."
+  },
+  {
+    id: "c22", imgKey: "conferencia_22", kind: "Conferencia Magistral", date: "2026-11-27", time: "15:00",
+    title: "Ecosistemas Digitales",
+    presenter: "M.B.A. Perla Salcedo Sánchez",
+    interest: "La visión integral de cómo plataformas, servicios, usuarios y aliados interactúan dentro de un ecosistema digital.",
+    goal: "Pensar mis proyectos no como piezas aisladas, sino como parte de un ecosistema conectado y escalable.",
+    conclusion: "Los ecosistemas digitales exitosos conectan valor, experiencia de usuario y colaboración entre distintos actores."
+  }
+];
+
+function defaultState() {
+  return {
+    profile: {
+      name: "Asistente NEXT 2026",
+      detail: "Tecnologías de la Información",
+      imgFolder: ""
+    },
+    commitment: {
+      quote: "Aplicar lo aprendido en IA, datos, seguridad y desarrollo en mis proyectos académicos y profesionales.",
+      date: "Diciembre 2026"
+    },
+    events: PROGRAM.map(p => ({
+      uid: "ev-" + p.id,
+      catalogId: p.id,
+      imgKey: p.imgKey,
+      kind: p.kind,
+      date: p.date,
+      time: p.time,
+      title: p.title,
+      presenter: p.presenter,
+      interest: p.interest,
+      goal: p.goal,
+      conclusion: p.conclusion
+    })),
+    collapsedIds: []
+  };
+}
+
+let state = loadState();
+let selectedDay = "all";
+let selectedKind = "all";
+let editingUid = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    return { ...defaultState(), ...parsed };
+  } catch {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => { el.hidden = true; }, 2400);
+}
+
+function getInitials(name) {
+  const parts = (name || "NX").trim().split(/\s+/);
+  return ((parts[0]?.[0] || "") + (parts[1]?.[0] || parts[0]?.[1] || "")).toUpperCase() || "NX";
+}
+
+function getImageSrc(imgKey, extIndex = 0) {
+  const cleanKey = (imgKey || "").trim() || "conferencia_1";
+  const folder = (state.profile.imgFolder || "img").trim();
+  const prefix = folder ? (folder.endsWith("/") ? folder : folder + "/") : "";
+  const extensions = ["png", "jpg", "jpeg"];
+  const ext = extensions[extIndex] || "png";
+  return `${prefix}${cleanKey}.${ext}`;
+}
+
+function renderTop() {
+  document.getElementById("initials").textContent = getInitials(state.profile.name);
+  document.getElementById("profileName").textContent = state.profile.name || "Asistente NEXT 2026";
+  document.getElementById("profileDetail").textContent = state.profile.detail || "Tecnologías de la Información";
+  document.getElementById("globalGoal").textContent = `“${state.commitment.quote}”`;
+  document.getElementById("globalGoalDate").textContent = state.commitment.date || "Por definir";
+
+  document.getElementById("statEvents").textContent = state.events.length;
+  document.getElementById("statDays").textContent = new Set(state.events.map(e => e.date)).size;
+  document.getElementById("statGoals").textContent = state.events.filter(e => (e.goal || "").trim().length > 0).length;
+}
+
+function renderSidebar() {
+  const nav = document.getElementById("dayFilters");
+  const items = [
+    { key: "all", label: "Todos los días", count: state.events.length },
+    ...Object.entries(DAYS).map(([key, d]) => ({
+      key,
+      label: d.short,
+      count: state.events.filter(e => e.date === key).length
+    }))
+  ];
+
+  nav.innerHTML = items.map(it => `
+    <button class="daybtn ${selectedDay === it.key ? "selected" : ""}" data-day="${it.key}">
+      <span>${it.label}</span>
+      <span class="count">${it.count}</span>
+    </button>
+  `).join("");
+
+  nav.querySelectorAll(".daybtn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      selectedDay = btn.dataset.day;
+      render();
+    });
+  });
+}
+
+function renderTimeline() {
+  const container = document.getElementById("timeline");
+  const filtered = state.events
+    .filter(ev => (selectedDay === "all" || ev.date === selectedDay))
+    .filter(ev => (selectedKind === "all" || ev.kind === selectedKind))
+    .sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+
+  if (!filtered.length) {
+    container.innerHTML = `
+      <div class="empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        <h3>No hay actividades con este filtro</h3>
+        <p>Cambia el día o el tipo en el panel lateral o agrega una actividad.</p>
+        <button class="btn primary" id="emptyAddBtn">＋ Agregar actividad</button>
+      </div>
+    `;
+    document.getElementById("emptyAddBtn")?.addEventListener("click", openAddModal);
+    return;
+  }
+
+  const grouped = {};
+  for (const ev of filtered) {
+    if (!grouped[ev.date]) grouped[ev.date] = [];
+    grouped[ev.date].push(ev);
+  }
+
+  container.innerHTML = Object.entries(grouped).map(([dateKey, evs]) => {
+    const d = DAYS[dateKey] || { full: dateKey, tag: "Actividad" };
+    return `
+      <div class="daygroup">
+        <div class="daylabel">
+          <strong>${d.full}</strong>
+          <span class="separator"></span>
+          <em>${d.tag}</em>
+        </div>
+        ${evs.map(ev => {
+          const isCollapsed = state.collapsedIds.includes(ev.uid);
+          const kindClass = (ev.kind || "Conferencia Magistral").toLowerCase().replace(/\s+/g, "-");
+          const imgKey = ev.imgKey || "conferencia_1";
+
+          return `
+            <article class="eventcard ${isCollapsed ? "collapsed" : ""}" data-uid="${ev.uid}">
+              <div class="eventhead">
+                <div>
+                  <div class="metadata">
+                    <span class="typepill ${kindClass}">${ev.kind}</span>
+                    <span class="timepill">◷ ${ev.time}</span>
+                    <span class="imgpill">🖼 ${imgKey}</span>
+                  </div>
+                  <h3 class="eventtitle">${ev.title}</h3>
+                  <div class="presenter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span>Ponente: <b>${ev.presenter}</b></span>
+                  </div>
+                </div>
+                <div class="eventthumb-wrap">
+                  <img class="eventthumb"
+                       src="${getImageSrc(imgKey, 0)}"
+                       data-img-key="${imgKey}"
+                       data-ext-index="0"
+                       alt="${imgKey}"
+                       onerror="const idx=Number(this.dataset.extIndex||0)+1;if(idx<3){this.dataset.extIndex=idx;this.src=getImageSrc(this.dataset.imgKey,idx);}else{this.style.display='none';this.nextElementSibling.style.display='flex';}">
+                  <div class="eventthumb-fallback" style="display:none">
+                    <span>🖼 ${imgKey}</span>
+                    <small style="font-weight:600;color:#5d7b9c;margin-top:2px">Sin imagen</small>
+                  </div>
+                </div>
+              </div>
+              <div class="refl">
+                <div class="reflcell">
+                  <div class="refltag">Lo que me interesó</div>
+                  <div class="refltext">${ev.interest || "—"}</div>
+                </div>
+                <div class="reflcell">
+                  <div class="refltag">Meta personal</div>
+                  <div class="refltext">${ev.goal || "—"}</div>
+                </div>
+                <div class="reflcell">
+                  <div class="refltag">Conclusión</div>
+                  <div class="refltext">${ev.conclusion || "—"}</div>
+                </div>
+              </div>
+              <div class="cardfooter">
+                <small>Imagen: <strong>${imgKey}</strong></small>
+                <div class="cardlinks">
+                  <button class="linkbtn toggle-refl" data-uid="${ev.uid}">${isCollapsed ? "Mostrar notas" : "Ocultar notas"}</button>
+                  <button class="linkbtn edit-ev" data-uid="${ev.uid}">Editar</button>
+                  <button class="linkbtn remove del-ev" data-uid="${ev.uid}">Eliminar</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }).join("");
+
+  container.querySelectorAll(".toggle-refl").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const uid = btn.dataset.uid;
+      if (state.collapsedIds.includes(uid)) {
+        state.collapsedIds = state.collapsedIds.filter(x => x !== uid);
+      } else {
+        state.collapsedIds.push(uid);
+      }
+      saveState();
+      renderTimeline();
+    });
+  });
+
+  container.querySelectorAll(".edit-ev").forEach(btn => {
+    btn.addEventListener("click", () => openEditModal(btn.dataset.uid));
+  });
+
+  container.querySelectorAll(".del-ev").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.events = state.events.filter(e => e.uid !== btn.dataset.uid);
+      saveState();
+      render();
+      showToast("Actividad eliminada.");
+    });
+  });
+}
+
+function render() {
+  renderTop();
+  renderSidebar();
+  renderTimeline();
+}
+
+function openModal(id) { document.getElementById(id).hidden = false; }
+function closeModal(id) { document.getElementById(id).hidden = true; }
+
+function nextConferenceKey() {
+  const used = new Set(state.events.map(e => e.imgKey));
+  let idx = 1;
+  while (used.has(`conferencia_${idx}`)) idx++;
+  return `conferencia_${idx}`;
+}
+
+function renderCatalog() {
+  const q = (document.getElementById("searchCatalog").value || "").toLowerCase().trim();
+  const day = document.getElementById("filterCatalogDay").value;
+  const list = document.getElementById("catalogList");
+
+  const items = PROGRAM.filter(c => {
+    const matchDay = day === "all" || c.date === day;
+    const matchQ = !q ||
+      c.title.toLowerCase().includes(q) ||
+      c.presenter.toLowerCase().includes(q) ||
+      c.imgKey.toLowerCase().includes(q);
+    return matchDay && matchQ;
+  });
+
+  list.innerHTML = items.map(c => {
+    const already = state.events.some(e => e.catalogId === c.id);
+    return `
+      <div class="catalogitem">
+        <div>
+          <span class="imgpill">🖼 ${c.imgKey}</span>
+          <span class="timepill">${DAYS[c.date]?.short} · ${c.time}</span>
+          <span class="timepill">${c.kind}</span>
+          <h3>${c.title}</h3>
+          <p>${c.presenter}</p>
+        </div>
+        <button class="btn primary sm add-cat" data-cid="${c.id}" ${already ? "disabled" : ""}>
+          ${already ? "En ruta" : "＋ Añadir"}
+        </button>
+      </div>
+    `;
+  }).join("") || `<p style="font-size:12px;color:var(--muted)">Sin resultados.</p>`;
+
+  list.querySelectorAll(".add-cat").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const cat = PROGRAM.find(x => x.id === btn.dataset.cid);
+      if (!cat) return;
+      state.events.push({
+        uid: "ev-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        catalogId: cat.id,
+        imgKey: cat.imgKey,
+        kind: cat.kind,
+        date: cat.date,
+        time: cat.time,
+        title: cat.title,
+        presenter: cat.presenter,
+        interest: cat.interest,
+        goal: cat.goal,
+        conclusion: cat.conclusion
+      });
+      saveState();
+      render();
+      renderCatalog();
+      showToast(`Añadida (${cat.imgKey}).`);
+    });
+  });
+}
+
+function openAddModal() {
+  document.getElementById("searchCatalog").value = "";
+  document.getElementById("filterCatalogDay").value = "all";
+  renderCatalog();
+  openModal("addModal");
+}
+
+function openEditModal(uid) {
+  editingUid = uid;
+  const ev = state.events.find(e => e.uid === uid);
+  document.getElementById("editModalTitle").textContent = ev ? "Editar actividad" : "Nueva actividad";
+  document.getElementById("evTitle").value = ev?.title || "";
+  document.getElementById("evKind").value = ev?.kind || "Conferencia Magistral";
+  document.getElementById("evImgKey").value = ev?.imgKey || nextConferenceKey();
+  document.getElementById("evDate").value = ev?.date || "2026-11-23";
+  document.getElementById("evTime").value = ev?.time || "09:00";
+  document.getElementById("evPresenter").value = ev?.presenter || "";
+  document.getElementById("evConclusion").value = ev?.conclusion || "";
+  document.getElementById("evInterest").value = ev?.interest || "";
+  document.getElementById("evGoal").value = ev?.goal || "";
+  openModal("editModal");
+}
+
+document.querySelectorAll("[data-close]").forEach(btn => {
+  btn.addEventListener("click", () => closeModal(btn.dataset.close));
+});
+document.querySelectorAll(".modal").forEach(m => {
+  m.addEventListener("click", e => { if (e.target === m) m.hidden = true; });
+});
+
+document.getElementById("editProfile").addEventListener("click", () => {
+  document.getElementById("inName").value = state.profile.name;
+  document.getElementById("inDetail").value = state.profile.detail;
+  document.getElementById("inImgFolder").value = state.profile.imgFolder || "";
+  openModal("profileModal");
+});
+
+document.getElementById("saveProfile").addEventListener("click", () => {
+  state.profile.name = document.getElementById("inName").value.trim() || "Asistente NEXT 2026";
+  state.profile.detail = document.getElementById("inDetail").value.trim() || "Tecnologías de la Información";
+  state.profile.imgFolder = document.getElementById("inImgFolder").value.trim();
+  saveState();
+  render();
+  closeModal("profileModal");
+  showToast("Datos guardados.");
+});
+
+document.getElementById("editGoal").addEventListener("click", () => {
+  document.getElementById("inGlobalGoal").value = state.commitment.quote;
+  document.getElementById("inGlobalDate").value = state.commitment.date;
+  openModal("goalModal");
+});
+
+document.getElementById("saveGoal").addEventListener("click", () => {
+  state.commitment.quote = document.getElementById("inGlobalGoal").value.trim() || defaultState().commitment.quote;
+  state.commitment.date = document.getElementById("inGlobalDate").value.trim() || "Diciembre 2026";
+  saveState();
+  render();
+  closeModal("goalModal");
+  showToast("Compromiso guardado.");
+});
+
+document.getElementById("addBtn").addEventListener("click", openAddModal);
+document.getElementById("searchCatalog").addEventListener("input", renderCatalog);
+document.getElementById("filterCatalogDay").addEventListener("change", renderCatalog);
+
+document.getElementById("openCustomBtn").addEventListener("click", () => {
+  closeModal("addModal");
+  openEditModal(null);
+});
+
+document.getElementById("saveEventBtn").addEventListener("click", () => {
+  const title = document.getElementById("evTitle").value.trim();
+  if (!title) {
+    showToast("Escribe el nombre de la actividad.");
+    return;
+  }
+  const payload = {
+    title,
+    kind: document.getElementById("evKind").value,
+    imgKey: (document.getElementById("evImgKey").value.trim() || nextConferenceKey()),
+    date: document.getElementById("evDate").value,
+    time: document.getElementById("evTime").value.trim() || "09:00",
+    presenter: document.getElementById("evPresenter").value.trim() || "Por definir",
+    conclusion: document.getElementById("evConclusion").value.trim(),
+    interest: document.getElementById("evInterest").value.trim(),
+    goal: document.getElementById("evGoal").value.trim()
+  };
+
+  if (editingUid) {
+    state.events = state.events.map(ev => ev.uid === editingUid ? { ...ev, ...payload } : ev);
+    showToast("Actividad actualizada.");
+  } else {
+    state.events.push({ uid: "ev-" + Date.now(), catalogId: null, ...payload });
+    showToast(`Actividad agregada (${payload.imgKey}).`);
+  }
+  saveState();
+  render();
+  closeModal("editModal");
+});
+
+document.getElementById("kindFilter").addEventListener("change", e => {
+  selectedKind = e.target.value;
+  renderTimeline();
+});
+
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "next-2026-azul-oscuro.json";
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("JSON descargado.");
+});
+
+document.getElementById("importBtn").addEventListener("click", () => {
+  document.getElementById("importArea").value = "";
+  openModal("importModal");
+});
+
+document.getElementById("confirmImport").addEventListener("click", () => {
+  try {
+    const parsed = JSON.parse(document.getElementById("importArea").value);
+    if (!Array.isArray(parsed.events)) throw new Error();
+    state = { ...defaultState(), ...parsed };
+    saveState();
+    render();
+    closeModal("importModal");
+    showToast("JSON importado.");
+  } catch {
+    showToast("JSON no válido.");
+  }
+});
+
+document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+function resetDemo() {
+  state = defaultState();
+  selectedDay = "all";
+  selectedKind = "all";
+  document.getElementById("kindFilter").value = "all";
+  saveState();
+  render();
+  showToast("Programa restaurado.");
+}
+document.getElementById("resetTop").addEventListener("click", resetDemo);
+
+render();
+</script>
+</body>
+</html>
