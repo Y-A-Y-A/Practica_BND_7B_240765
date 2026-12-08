@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diccionario de datos · db_test_7b · Práctica 04</title>
+<style>
+:root{--bg:#0b1120;--bg2:#0f172a;--panel:#111c33;--panel2:#15213a;--line:#22304d;--line2:#2d3d5c;--ink:#e6edf7;--muted:#93a4bf;--dim:#6b7c99;--cyan:#38bdf8;--emerald:#34d399;--violet:#a78bfa;--amber:#fbbf24;--rose:#fb7185;--orange:#fb923c;--slate:#94a3b8;--radius:14px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;--sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+[data-theme=light]{--bg:#f5f7fb;--bg2:#eef2f8;--panel:#ffffff;--panel2:#f8fafd;--line:#dbe3ef;--line2:#c9d5e6;--ink:#14213a;--muted:#53657f;--dim:#7b8aa2;--cyan:#0284c7;--emerald:#059669;--violet:#7c3aed;--amber:#b45309;--rose:#e11d48;--orange:#c2410c;--slate:#64748b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;overflow:auto;background:linear-gradient(180deg,var(--bg2),var(--bg));border-right:1px solid var(--line);padding:22px 18px 30px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.logo{width:34px;height:34px;border-radius:10px;background:conic-gradient(from 210deg,var(--cyan),var(--violet),var(--emerald),var(--cyan));box-shadow:0 0 0 1px var(--line2) inset}
+.brand b{font-size:15px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.search{width:100%;margin:14px 0 12px;padding:9px 11px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font:13px var(--sans);outline:none}
+.search:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(56,189,248,.15)}
+.sidebar nav{display:flex;flex-direction:column;gap:3px;font-size:13px}
+.sidebar nav>a{padding:6px 9px;border-radius:8px;color:var(--muted);font-weight:600}
+.sidebar nav>a:hover{background:var(--panel);color:var(--ink);text-decoration:none}
+.nav-group{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.nav-domain{display:block;padding:5px 9px;border-radius:8px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.nav-tables{display:flex;flex-direction:column;padding-left:12px;border-left:1px solid var(--line2);margin-left:9px}
+.nav-tables a{padding:3px 8px;font-size:11.5px;color:var(--dim);font-family:var(--mono)}
+.nav-tables a:hover{color:var(--cyan);text-decoration:none}
+.side-foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--dim)}
+main{min-width:0;padding:0 46px 80px;max-width:1500px}
+.hero{margin:0 -46px 34px;padding:56px 46px 42px;background:radial-gradient(900px 360px at 8% -10%,rgba(56,189,248,.18),transparent 60%),radial-gradient(700px 300px at 95% 0%,rgba(167,139,250,.16),transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:1px solid var(--line)}
+.kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-weight:700}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.08;margin:10px 0 8px;letter-spacing:-.02em}
+h1 .db{font-family:var(--mono);color:var(--ink)}
+.lede{max-width:820px;color:var(--muted);font-size:16px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{font-size:11.5px;color:var(--muted);border:1px solid var(--line2);background:rgba(255,255,255,.03);padding:5px 10px;border-radius:999px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:26px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+.stat b{display:block;font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+section{margin:0 0 46px;scroll-margin-top:20px}
+h2{font-size:24px;letter-spacing:-.01em;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+h2 .num{font-family:var(--mono);color:var(--dim);font-size:14px;margin-right:8px;font-weight:500}
+h3{font-size:17px;margin:26px 0 8px}
+p{color:var(--muted);max-width:980px}
+.lead{font-size:15px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--panel2);color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;position:relative}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(56,189,248,.045)}
+td code,th code,p code,li code{font-family:var(--mono);font-size:12px;color:var(--ink);background:rgba(148,163,184,.12);padding:1px 5px;border-radius:5px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;color:var(--dim)}
+.cols-table{min-width:860px}
+.cols-table td:nth-child(1){width:38px;color:var(--dim);font-variant-numeric:tabular-nums}
+.cols-table td:nth-child(2){white-space:nowrap}
+.cols-table td:nth-child(3){font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.cols-table td:nth-child(7){font-family:var(--mono);font-size:11.5px}
+.badge{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:700;padding:1px 6px;border-radius:5px;border:1px solid transparent;line-height:1.6;margin:1px 2px 1px 0;white-space:nowrap}
+.k-pk{color:var(--amber);background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.3)}
+.k-fk{color:var(--cyan);background:rgba(56,189,248,.1);border-color:rgba(56,189,248,.3)}
+.k-uk{color:var(--violet);background:rgba(167,139,250,.1);border-color:rgba(167,139,250,.3)}
+.k-idx{color:var(--slate);background:rgba(148,163,184,.1);border-color:rgba(148,163,184,.25)}
+.domain-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:18px}
+.domain-dot{width:14px;height:14px;border-radius:4px;margin-top:6px;flex:none;box-shadow:0 0 18px currentColor}
+.domain-head h2{flex:1;border:none;margin:0;padding:0}
+.d-identidad .domain-dot,.domain-dot.d-identidad{background:var(--cyan);color:var(--cyan)}
+.d-catalogo .domain-dot,.domain-dot.d-catalogo{background:var(--emerald);color:var(--emerald)}
+.d-carrito .domain-dot,.domain-dot.d-carrito{background:var(--violet);color:var(--violet)}
+.d-pedidos .domain-dot,.domain-dot.d-pedidos{background:var(--amber);color:var(--amber)}
+.d-pagos .domain-dot,.domain-dot.d-pagos{background:var(--rose);color:var(--rose)}
+.d-logistica .domain-dot,.domain-dot.d-logistica{background:var(--orange);color:var(--orange)}
+.d-posventa .domain-dot,.domain-dot.d-posventa{background:#f472b6;color:#f472b6}
+.d-auditoria .domain-dot,.domain-dot.d-auditoria{background:var(--slate);color:var(--slate)}
+.domain-stats{font-size:12px;color:var(--muted);margin:-6px 0 18px}
+.table-card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--radius);padding:0;margin:0 0 26px;overflow:hidden;scroll-margin-top:18px}
+.table-head{padding:16px 18px 12px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;justify-content:space-between}
+.table-head h3{margin:0;font-family:var(--mono);font-size:18px;letter-spacing:-.01em}
+.table-head h3 a{color:var(--ink)}
+.table-head h3 a:hover{color:var(--cyan);text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:11px;color:var(--muted);background:var(--bg2);border:1px solid var(--line);padding:3px 8px;border-radius:999px}
+.chip b{color:var(--ink);font-variant-numeric:tabular-nums}
+.purpose{padding:14px 18px 0;color:var(--muted);font-size:13.5px;max-width:none}
+.meta-line{padding:8px 18px 14px;display:flex;flex-wrap:wrap;gap:6px}
+.table-card .table-wrap{padding:0 18px 4px;overflow-x:auto}
+.table-card table{border-radius:10px;font-size:12.5px}
+.subhead{padding:14px 18px 6px;font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:700}
+.notes{margin:0;padding:0 18px 16px 34px;color:var(--muted);font-size:12.5px}
+.notes li{margin:3px 0}
+.fk-list{margin:0;padding:0 18px 16px}
+.fk-list li{list-style:none;font-family:var(--mono);font-size:12px;color:var(--muted);padding:4px 0;border-bottom:1px dashed var(--line)}
+.fk-list li:last-child{border:none}
+.fk-list b{color:var(--ink);font-weight:600}
+.warn{display:flex;gap:10px;align-items:flex-start;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.28);color:var(--ink);padding:12px 14px;border-radius:10px;font-size:13px;margin:12px 0}
+.warn .ico{color:var(--amber);font-size:16px;line-height:1.3}
+.note-box{background:var(--panel);border-left:3px solid var(--cyan);padding:12px 14px;border-radius:0 10px 10px 0;color:var(--muted);font-size:13px;margin:12px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0}
+.mini{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.mini b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.mini span{font-size:13px;color:var(--ink)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.toc-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:14px}
+.toc-card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:var(--ink)}
+.toc-card:hover{border-color:var(--cyan);text-decoration:none}
+.toc-card b{display:block;font-size:13px}.toc-card span{font-size:11.5px;color:var(--muted)}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:11.5px}
+.theme-btn{position:fixed;right:22px;bottom:22px;z-index:50;border:1px solid var(--line2);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 14px;font:12px var(--sans);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.theme-btn:hover{border-color:var(--cyan)}
+.hidden{display:none!important}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.sidebar{position:relative;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:16px 18px 18px}.sidebar nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:2px 6px;max-height:230px;overflow:auto;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}.nav-group{margin-top:2px;border:none;padding-top:0}.nav-tables{display:none}.nav-domain{font-size:12px}.search{margin:10px 0 8px}main{padding:0 20px 60px}.hero{margin:0 -20px 26px;padding:38px 20px 30px}}
+@media print{.sidebar,.theme-btn,.search{display:none}.layout{display:block}main{padding:0;max-width:none}.hero{margin:0 0 20px;background:none}.table-card{break-inside:avoid}table{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><div class="logo"></div><div><b>Diccionario de datos</b><small>db_test_7b · Práctica 04</small></div></div>
+<input id="search" class="search" type="search" placeholder="Buscar tabla, columna o descripción…" aria-label="Buscar">
+<nav>
+<a href="#resumen">Resumen</a>
+<a href="#lectura">Cómo leer</a>
+<a href="#reglas">Reglas</a>
+<div class="nav-group"><a href="#d-identidad" class="nav-domain d-identidad">Identidad y personas</a><div class="nav-tables"><a href="#t-tb_users">tb_users</a><a href="#t-tb_people">tb_people</a></div></div>
+<div class="nav-group"><a href="#d-catalogo" class="nav-domain d-catalogo">Catálogo y proveedores</a><div class="nav-tables"><a href="#t-tb_products">tb_products</a><a href="#t-tbc_categories">tbc_categories</a><a href="#t-tbd_products_categories">tbd_products_categories</a><a href="#t-tbd_produtcs_users_providers">tbd_produtcs_users_providers</a><a href="#t-tbd_users_wishlist_products">tbd_users_wishlist_products</a></div></div>
+<div class="nav-group"><a href="#d-carrito" class="nav-domain d-carrito">Carrito</a><div class="nav-tables"><a href="#t-tb_carts">tb_carts</a><a href="#t-tbd_carts_items">tbd_carts_items</a></div></div>
+<div class="nav-group"><a href="#d-pedidos" class="nav-domain d-pedidos">Pedidos</a><div class="nav-tables"><a href="#t-tb_buyer_orders">tb_buyer_orders</a><a href="#t-tbd_order_items">tbd_order_items</a></div></div>
+<div class="nav-group"><a href="#d-pagos" class="nav-domain d-pagos">Pagos y métodos</a><div class="nav-tables"><a href="#t-tbc_payment_methods">tbc_payment_methods</a><a href="#t-tbd_user_payment_methods">tbd_user_payment_methods</a><a href="#t-tb_payments">tb_payments</a><a href="#t-tb_payment_transactions">tb_payment_transactions</a><a href="#t-tb_payment_methods">tb_payment_methods</a></div></div>
+<div class="nav-group"><a href="#d-logistica" class="nav-domain d-logistica">Direcciones y envíos</a><div class="nav-tables"><a href="#t-tb_user_addresses">tb_user_addresses</a><a href="#t-tbd_address_components">tbd_address_components</a><a href="#t-tb_shipments">tb_shipments</a></div></div>
+<div class="nav-group"><a href="#d-posventa" class="nav-domain d-posventa">Posventa</a><div class="nav-tables"><a href="#t-tb_returns">tb_returns</a><a href="#t-tbd_return_items">tbd_return_items</a><a href="#t-tb_cancellations">tb_cancellations</a><a href="#t-tbd_cancellation_items">tbd_cancellation_items</a><a href="#t-tb_refunds">tb_refunds</a></div></div>
+<div class="nav-group"><a href="#d-auditoria" class="nav-domain d-auditoria">Auditoría</a><div class="nav-tables"><a href="#t-tb_logs">tb_logs</a></div></div>
+<a href="#vistas">Vistas</a>
+<a href="#triggers">Triggers</a>
+<a href="#checks">CHECK</a>
+<a href="#practica">Práctica 04</a>
+<a href="#verificacion">Verificación</a>
+</nav>
+<div class="side-foot">25 tablas · 227 columnas<br>Fuente: respaldo restaurado<br><span style="color:var(--dim)">1 dic 2026</span></div>
+</aside>
+<main>
+<header class="hero" id="inicio">
+<div class="kicker">Práctica 04 · Arquitectura de datos</div>
+<h1>Diccionario de datos <span class="db">db_test_7b</span></h1>
+<p class="lede">Catálogo completo del esquema: cada tabla, cada columna, cada llave, cada restricción y cada trigger que sostiene el marketplace. Generado desde los metadatos reales del respaldo, no desde una descripción aproximada.</p>
+<div class="hero-meta"><span class="pill">25 tablas base</span><span class="pill">227 columnas</span><span class="pill">38 FK</span><span class="pill">19 CHECK</span><span class="pill">72 triggers</span><span class="pill">38 vistas</span><span class="pill">114,570 filas</span></div>
+<div class="stats">
+<div class="stat"><b>25</b><span>Tablas</span></div>
+<div class="stat"><b>227</b><span>Columnas</span></div>
+<div class="stat"><b>38</b><span>Claves foráneas</span></div>
+<div class="stat"><b>19</b><span>Restricciones CHECK</span></div>
+<div class="stat"><b>72</b><span>Triggers</span></div>
+<div class="stat"><b>114,570</b><span>Filas</span></div>
+</div>
+</header>
+<section id="resumen">
+<h2><span class="num">01</span>Resumen ejecutivo</h2>
+<p class="lead">El esquema modela un marketplace completo: identidad, catálogo, carrito, pedidos, pagos, logística, posventa y auditoría. La base está normalizada, con claves subrogadas y tablas puente para las relaciones N:M.</p>
+<div class="toc-cards">
+<a class="toc-card d-identidad" href="#d-identidad"><b>Identidad y personas</b><span>2 tablas · 20 columnas · 15,008 filas</span></a>
+<a class="toc-card d-catalogo" href="#d-catalogo"><b>Catálogo y proveedores</b><span>5 tablas · 33 columnas · 15,278 filas</span></a>
+<a class="toc-card d-carrito" href="#d-carrito"><b>Carrito</b><span>2 tablas · 10 columnas · 27 filas</span></a>
+<a class="toc-card d-pedidos" href="#d-pedidos"><b>Pedidos</b><span>2 tablas · 17 columnas · 27 filas</span></a>
+<a class="toc-card d-pagos" href="#d-pagos"><b>Pagos y métodos</b><span>5 tablas · 48 columnas · 31 filas</span></a>
+<a class="toc-card d-logistica" href="#d-logistica"><b>Direcciones y envíos</b><span>3 tablas · 33 columnas · 45 filas</span></a>
+<a class="toc-card d-posventa" href="#d-posventa"><b>Posventa</b><span>5 tablas · 59 columnas · 8 filas</span></a>
+<a class="toc-card d-auditoria" href="#d-auditoria"><b>Auditoría</b><span>1 tablas · 7 columnas · 84,146 filas</span></a>
+</div>
+<div class="subhead" style="padding-left:0">Distribución por dominio</div>
+<table><thead><tr><th>Dominio</th><th class="num">Tablas</th><th class="num">Columnas</th><th class="num">Filas</th><th class="num">CHECK</th><th class="num">FK</th></tr></thead><tbody>
+<tr><td>Identidad y personas</td><td class="num">2</td><td class="num">20</td><td class="num">15,008</td><td class="num">0</td><td class="num">1</td></tr>
+<tr><td>Catálogo y proveedores</td><td class="num">5</td><td class="num">33</td><td class="num">15,278</td><td class="num">0</td><td class="num">7</td></tr>
+<tr><td>Carrito</td><td class="num">2</td><td class="num">10</td><td class="num">27</td><td class="num">1</td><td class="num">3</td></tr>
+<tr><td>Pedidos</td><td class="num">2</td><td class="num">17</td><td class="num">27</td><td class="num">4</td><td class="num">4</td></tr>
+<tr><td>Pagos y métodos</td><td class="num">5</td><td class="num">48</td><td class="num">31</td><td class="num">3</td><td class="num">6</td></tr>
+<tr><td>Direcciones y envíos</td><td class="num">3</td><td class="num">33</td><td class="num">45</td><td class="num">4</td><td class="num">5</td></tr>
+<tr><td>Posventa</td><td class="num">5</td><td class="num">59</td><td class="num">8</td><td class="num">7</td><td class="num">12</td></tr>
+<tr><td>Auditoría</td><td class="num">1</td><td class="num">7</td><td class="num">84,146</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><td><b>Total</b></td><td class="num"><b>25</b></td><td class="num"><b>227</b></td><td class="num"><b>114,570</b></td><td class="num"><b>19</b></td><td class="num"><b>38</b></td></tr>
+</tbody></table>
+</section>
+<section id="lectura">
+<h2><span class="num">02</span>Cómo leer este diccionario</h2>
+<div class="grid2">
+<div class="mini"><b>Roles de clave</b><span><span class="badge k-pk">PK</span> primaria · <span class="badge k-fk">FK</span> foránea · <span class="badge k-uk">UK</span> única · <span class="badge k-idx">IDX</span> solo indexada. Una columna puede tener varios roles.</span></div>
+<div class="mini"><b>Tipo y extras</b><span>Se conserva el tipo físico. <code>AUTO_INCREMENT</code>, <code>ON UPDATE CURRENT_TIMESTAMP</code> y las columnas generadas se anotan junto al tipo.</span></div>
+<div class="mini"><b>Default y nulo</b><span><code>—</code> = sin default; <code>NULL</code> = default nulo en columna anulable; «Sí/No» indica si acepta nulos.</span></div>
+<div class="mini"><b>Referencia</b><span><code>tabla.columna</code> es el destino real de la FK. Las reglas <code>ON DELETE</code>/<code>ON UPDATE</code> se listan bajo cada tabla.</span></div>
+</div>
+<div class="note-box">En el ERD los tipos <code>enum</code> se abrevian como <code>enum(N)</code> para no desbordar las cajas; aquí se listan los N valores completos.</div>
+</section>
+<section id="reglas">
+<h2><span class="num">03</span>Reglas y observaciones transversales</h2>
+<div class="split">
+<div class="mini"><b>Los roles no son columnas</b><span>tb_users no tiene columna de rol: los roles son de MySQL (superadmin, admin, support, seller, buyer, common, user_not_registered) y se asignan por sesión o etapa. La Práctica 04 los proyecta en la columna rol de sus vistas.</span></div>
+<div class="mini"><b>Auditoría por triggers</b><span>Las 24 tablas de negocio tienen 3 triggers AFTER (INSERT, UPDATE, DELETE) que escriben en tb_logs. tb_logs no tiene triggers para evitar recursión.</span></div>
+<div class="mini"><b>Integridad restrictiva</b><span>Las 38 FK usan ON DELETE NO ACTION o RESTRICT y ON UPDATE NO ACTION; no hay borrados en cascada.</span></div>
+<div class="mini"><b>FK colgante</b><span>tb_payment_methods.payment_method_type_ID apunta a tbc_payment_methods_types, tabla ausente del respaldo. La tabla está vacía; el flujo vigente usa tb_payments + tbd_user_payment_methods.</span></div>
+<div class="mini"><b>Auto-referencias</b><span>tbc_categories.sup_id_category y tbd_address_components.address_sup_ID apuntan a su propia tabla; se documentan como columna, no como arista del ERD.</span></div>
+<div class="mini"><b>Vistas marcador</b><span>Siete vistas vw_trazabilidad_* devuelven una fila sintética de literales 1 y no leen datos reales: deuda técnica heredada.</span></div>
+<div class="mini"><b>Tablas vacías</b><span>tb_payment_methods y tbd_users_wishlist_products no tienen filas en el respaldo.</span></div>
+<div class="mini"><b>Erratas de nombres</b><span>tbd_produtcs_users_providers («produtcs») y avalaible_date («avalaible») se conservan tal como existen.</span></div>
+<div class="mini"><b>Snapshot de precios</b><span>tbd_order_items congela product_name y unit_price; subtotal es una columna generada STORED (quantity * unit_price).</span></div>
+<div class="mini"><b>Moneda y país</b><span>Importes decimal(12,2) con currency MXN por defecto; países en ISO 3166-1 alfa-2.</span></div>
+<div class="mini"><b>Peso de la auditoría</b><span>tb_logs concentra 84,146 de 114,570 filas (73.4 % del respaldo).</span></div>
+<div class="mini"><b>Borrado lógico</b><span>La mayoría de tablas usa status bit(1): 1 vigente, 0 histórico.</span></div>
+</div>
+</section>
+<section id="d-identidad" class="d-identidad">
+<div class="domain-head"><div class="domain-dot"></div><h2><span class="num">04</span>Identidad y personas</h2></div>
+<p class="lead">Cuentas de acceso y datos personales. Los roles son de MySQL, no columnas de estas tablas.</p>
+<div class="domain-stats">2 tablas · 20 columnas · 15,008 filas · 1 FK · 0 CHECK</div>
+<article class="table-card" id="t-tb_users" data-search="tb_users identidad cuenta de acceso de cada persona. guarda credenciales y estado; el rol de negocio se administra con roles de mysql, no con una columna. id identificador interno de la cuenta. email correo electrónico de acceso; único en toda la plataforma. nick nombre de usuario público y único. password hash de la contraseña; nunca se guarda la contraseña en claro. creation_date fecha y hora de alta de la cuenta. last_update fecha y hora de la última modificación del registro. last_login último inicio de sesión registrado; nulo si nunca ingresó. status vigencia de la cuenta: 1 activa, 0 deshabilitada.">
+<div class="table-head">
+<h3><a href="#t-tb_users">tb_users</a></h3>
+<div class="chips"><span class="chip"><b>7,507</b> filas</span><span class="chip"><b>8</b> columnas</span><span class="chip">InnoDB</span><span class="chip"><b>2</b> únicas</span></div>
+</div>
+<div class="purpose">Cuenta de acceso de cada persona. Guarda credenciales y estado; el rol de negocio se administra con roles de MySQL, no con una columna.</div>
+<div class="meta-line"><span class="chip">PK: ID</span><span class="chip">UK email(email)</span><span class="chip">UK nick(nick)</span><span class="chip">utf8mb4_0900_ai_ci</span></div>
+<div class="table-wrap"><table class="cols-table"><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Clave</th><th>Default</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>ID</code></td><td><code>int</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">AUTO_INCREMENT</div></td><td>No</td><td><span class="badge k-pk">PK</span></td><td><code>—</code></td><td>—</td><td>Identificador interno de la cuenta.</td></tr>
+<tr><td class="num">2</td><td><code>email</code></td><td><code>varchar(100)</code></td><td>No</td><td><span class="badge k-uk">UK</span></td><td><code>—</code></td><td>—</td><td>Correo electrónico de acceso; único en toda la plataforma.</td></tr>
+<tr><td class="num">3</td><td><code>nick</code></td><td><code>varchar(50)</code></td><td>No</td><td><span class="badge k-uk">UK</span></td><td><code>—</code></td><td>—</td><td>Nombre de usuario público y único.</td></tr>
+<tr><td class="num">4</td><td><code>password</code></td><td><code>varchar(255)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>—</code></td><td>—</td><td>Hash de la contraseña; nunca se guarda la contraseña en claro.</td></tr>
+<tr><td class="num">5</td><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de alta de la cuenta.</td></tr>
+<tr><td class="num">6</td><td><code>last_update</code></td><td><code>datetime</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Fecha y hora de la última modificación del registro.</td></tr>
+<tr><td class="num">7</td><td><code>last_login</code></td><td><code>datetime</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Último inicio de sesión registrado; nulo si nunca ingresó.</td></tr>
+<tr><td class="num">8</td><td><code>status</code></td><td><code>bit(1)</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>b'1'</code></td><td>—</td><td>Vigencia de la cuenta: 1 activa, 0 deshabilitada.</td></tr>
+</tbody></table></div>
+<div class="subhead">Índices</div><ul class="fk-list">
+<li><b>email</b> · UNIQUE (email)</li>
+<li><b>nick</b> · UNIQUE (nick)</li>
+<li><b>PRIMARY</b> · UNIQUE (ID)</li>
+</ul>
+<div class="subhead">Notas</div><ul class="notes">
+<li>email y nick son únicos; el resto de tablas referencia esta cuenta.</li>
+<li>No existe columna de rol: los roles viven en mysql.user / mysql.role_edges.</li>
+<li>La contraseña observada es un hash hexadecimal de 32 caracteres (MD5 sin sal).</li>
+</ul>
+</article>
+<article class="table-card" id="t-tb_people" data-search="tb_people identidad datos personales de la persona física asociada a una cuenta, en relación 1:1 opcional. person_id identificador interno de la persona. user_id cuenta asociada; único, por lo que la relación es 1:1. courtesy_title tratamiento (sra., sr., dr., etc.). given_names nombre o nombres de pila. family_names apellidos. birth_date fecha de nacimiento. gender género declarado: hombre, mujer o prefiero no decirlo. country_code país de residencia en formato iso 3166-1 alfa-2 (por ejemplo mx). phone teléfono de contacto con lada. status vigencia del registro: 1 activo, 0 inactivo. creation_date fecha y hora de creación. last_update fecha y hora de la última modificación.">
+<div class="table-head">
+<h3><a href="#t-tb_people">tb_people</a></h3>
+<div class="chips"><span class="chip"><b>7,501</b> filas</span><span class="chip"><b>12</b> columnas</span><span class="chip">InnoDB</span><span class="chip"><b>1</b> únicas</span></div>
+</div>
+<div class="purpose">Datos personales de la persona física asociada a una cuenta, en relación 1:1 opcional.</div>
+<div class="meta-line"><span class="chip">PK: person_ID</span><span class="chip">UK uk_people_user(user_ID)</span><span class="chip">utf8mb4_0900_ai_ci</span></div>
+<div class="table-wrap"><table class="cols-table"><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Clave</th><th>Default</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>person_ID</code></td><td><code>bigint unsigned</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">AUTO_INCREMENT</div></td><td>No</td><td><span class="badge k-pk">PK</span></td><td><code>—</code></td><td>—</td><td>Identificador interno de la persona.</td></tr>
+<tr><td class="num">2</td><td><code>user_ID</code></td><td><code>int</code></td><td>Sí</td><td><span class="badge k-uk">UK</span><span class="badge k-fk">FK</span></td><td><code>NULL</code></td><td><code>tb_users.ID</code></td><td>Cuenta asociada; único, por lo que la relación es 1:1.</td></tr>
+<tr><td class="num">3</td><td><code>courtesy_title</code></td><td><code>varchar(20)</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Tratamiento (Sra., Sr., Dr., etc.).</td></tr>
+<tr><td class="num">4</td><td><code>given_names</code></td><td><code>varchar(150)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>—</code></td><td>—</td><td>Nombre o nombres de pila.</td></tr>
+<tr><td class="num">5</td><td><code>family_names</code></td><td><code>varchar(150)</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Apellidos.</td></tr>
+<tr><td class="num">6</td><td><code>birth_date</code></td><td><code>date</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Fecha de nacimiento.</td></tr>
+<tr><td class="num">7</td><td><code>gender</code></td><td><code>enum('Hombre','Mujer','Prefiero no decirlo')</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>Prefiero no decirlo</code></td><td>—</td><td>Género declarado: Hombre, Mujer o Prefiero no decirlo.</td></tr>
+<tr><td class="num">8</td><td><code>country_code</code></td><td><code>char(2)</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>País de residencia en formato ISO 3166-1 alfa-2 (por ejemplo MX).</td></tr>
+<tr><td class="num">9</td><td><code>phone</code></td><td><code>varchar(25)</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Teléfono de contacto con lada.</td></tr>
+<tr><td class="num">10</td><td><code>status</code></td><td><code>bit(1)</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>b'1'</code></td><td>—</td><td>Vigencia del registro: 1 activo, 0 inactivo.</td></tr>
+<tr><td class="num">11</td><td><code>creation_date</code></td><td><code>datetime</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de creación.</td></tr>
+<tr><td class="num">12</td><td><code>last_update</code></td><td><code>datetime</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">ON UPDATE CURRENT_TIMESTAMP</div></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de la última modificación.</td></tr>
+</tbody></table></div>
+<div class="subhead">Claves foráneas</div><ul class="fk-list">
+<li><b>fk_people_users</b> · (user_ID) → <b>tb_users</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+</ul>
+<div class="subhead">Índices</div><ul class="fk-list">
+<li><b>PRIMARY</b> · UNIQUE (person_ID)</li>
+<li><b>uk_people_user</b> · UNIQUE (user_ID)</li>
+</ul>
+<div class="subhead">Notas</div><ul class="notes">
+<li>user_ID es UNIQUE y admite NULL: una persona puede existir sin cuenta y una cuenta sin persona.</li>
+<li>gender es un enum en español; country_code usa ISO 3166-1 alfa-2.</li>
+</ul>
+</article>
+</section>
+<section id="d-catalogo" class="d-catalogo">
+<div class="domain-head"><div class="domain-dot"></div><h2><span class="num">05</span>Catálogo y proveedores</h2></div>
+<p class="lead">Productos, categorías jerárquicas y las relaciones N:M con proveedores, categorías y listas de deseos.</p>
+<div class="domain-stats">5 tablas · 33 columnas · 15,278 filas · 7 FK · 0 CHECK</div>
+<article class="table-card" id="t-tb_products" data-search="tb_products catalogo catálogo maestro de productos con sku, precio vigente y existencias actuales. id identificador interno del producto. sku código de inventario único del producto. name nombre comercial del producto. description descripción larga del producto. current_price precio unitario vigente en mxn. current_stock existencias disponibles actuales. status vigencia del producto: 1 disponible, 0 retirado. creation_date fecha y hora de alta del producto. last_update fecha y hora de la última modificación.">
+<div class="table-head">
+<h3><a href="#t-tb_products">tb_products</a></h3>
+<div class="chips"><span class="chip"><b>7,007</b> filas</span><span class="chip"><b>9</b> columnas</span><span class="chip">InnoDB</span><span class="chip"><b>1</b> únicas</span></div>
+</div>
+<div class="purpose">Catálogo maestro de productos con SKU, precio vigente y existencias actuales.</div>
+<div class="meta-line"><span class="chip">PK: ID</span><span class="chip">UK SKU(SKU)</span><span class="chip">utf8mb4_0900_ai_ci</span></div>
+<div class="table-wrap"><table class="cols-table"><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Clave</th><th>Default</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>ID</code></td><td><code>int unsigned</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">AUTO_INCREMENT</div></td><td>No</td><td><span class="badge k-pk">PK</span></td><td><code>—</code></td><td>—</td><td>Identificador interno del producto.</td></tr>
+<tr><td class="num">2</td><td><code>SKU</code></td><td><code>varchar(50)</code></td><td>No</td><td><span class="badge k-uk">UK</span></td><td><code>—</code></td><td>—</td><td>Código de inventario único del producto.</td></tr>
+<tr><td class="num">3</td><td><code>name</code></td><td><code>varchar(250)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>—</code></td><td>—</td><td>Nombre comercial del producto.</td></tr>
+<tr><td class="num">4</td><td><code>description</code></td><td><code>text</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Descripción larga del producto.</td></tr>
+<tr><td class="num">5</td><td><code>current_price</code></td><td><code>decimal(10,2)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>0.00</code></td><td>—</td><td>Precio unitario vigente en MXN.</td></tr>
+<tr><td class="num">6</td><td><code>current_stock</code></td><td><code>int unsigned</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>0</code></td><td>—</td><td>Existencias disponibles actuales.</td></tr>
+<tr><td class="num">7</td><td><code>status</code></td><td><code>bit(1)</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>b'1'</code></td><td>—</td><td>Vigencia del producto: 1 disponible, 0 retirado.</td></tr>
+<tr><td class="num">8</td><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de alta del producto.</td></tr>
+<tr><td class="num">9</td><td><code>last_update</code></td><td><code>datetime</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">ON UPDATE CURRENT_TIMESTAMP</div></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de la última modificación.</td></tr>
+</tbody></table></div>
+<div class="subhead">Índices</div><ul class="fk-list">
+<li><b>PRIMARY</b> · UNIQUE (ID)</li>
+<li><b>SKU</b> · UNIQUE (SKU)</li>
+</ul>
+<div class="subhead">Notas</div><ul class="notes">
+<li>SKU es único. El producto no guarda proveedor: la propiedad se modela en tbd_produtcs_users_providers.</li>
+<li>current_price y current_stock son valores vigentes; las líneas de pedido conservan su propio snapshot.</li>
+</ul>
+</article>
+<article class="table-card" id="t-tbc_categories" data-search="tbc_categories catalogo catálogo de categorías de producto con jerarquía de un nivel autorreferenciada. id identificador de la categoría. name nombre visible de la categoría; único. description descripción libre de la categoría. sup_id_category categoría padre; nulo en las categorías raíz. status vigencia de la categoría: 1 activa, 0 inactiva. creation_date fecha y hora de creación. last_update fecha y hora de la última modificación.">
+<div class="table-head">
+<h3><a href="#t-tbc_categories">tbc_categories</a></h3>
+<div class="chips"><span class="chip"><b>100</b> filas</span><span class="chip"><b>7</b> columnas</span><span class="chip">InnoDB</span><span class="chip"><b>1</b> únicas</span></div>
+</div>
+<div class="purpose">Catálogo de categorías de producto con jerarquía de un nivel autorreferenciada.</div>
+<div class="meta-line"><span class="chip">PK: ID</span><span class="chip">UK name(name)</span><span class="chip">utf8mb4_0900_ai_ci</span></div>
+<div class="table-wrap"><table class="cols-table"><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Clave</th><th>Default</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>ID</code></td><td><code>int unsigned</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">AUTO_INCREMENT</div></td><td>No</td><td><span class="badge k-pk">PK</span></td><td><code>—</code></td><td>—</td><td>Identificador de la categoría.</td></tr>
+<tr><td class="num">2</td><td><code>name</code></td><td><code>varchar(120)</code></td><td>No</td><td><span class="badge k-uk">UK</span></td><td><code>—</code></td><td>—</td><td>Nombre visible de la categoría; único.</td></tr>
+<tr><td class="num">3</td><td><code>description</code></td><td><code>text</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Descripción libre de la categoría.</td></tr>
+<tr><td class="num">4</td><td><code>sup_id_category</code></td><td><code>int unsigned</code></td><td>Sí</td><td><span class="badge k-fk">FK</span></td><td><code>NULL</code></td><td><code>tbc_categories.ID</code></td><td>Categoría padre; nulo en las categorías raíz.</td></tr>
+<tr><td class="num">5</td><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>b'1'</code></td><td>—</td><td>Vigencia de la categoría: 1 activa, 0 inactiva.</td></tr>
+<tr><td class="num">6</td><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de creación.</td></tr>
+<tr><td class="num">7</td><td><code>last_update</code></td><td><code>datetime</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">ON UPDATE CURRENT_TIMESTAMP</div></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de la última modificación.</td></tr>
+</tbody></table></div>
+<div class="subhead">Claves foráneas</div><ul class="fk-list">
+<li><b>fk_sup_id_category</b> · (sup_id_category) → <b>tbc_categories</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+</ul>
+<div class="subhead">Índices</div><ul class="fk-list">
+<li><b>fk_sup_id_category</b> · INDEX (sup_id_category)</li>
+<li><b>name</b> · UNIQUE (name)</li>
+<li><b>PRIMARY</b> · UNIQUE (ID)</li>
+</ul>
+<div class="subhead">Notas</div><ul class="notes">
+<li>sup_id_category apunta a la categoría padre; NULL indica categoría raíz.</li>
+<li>name es único. La jerarquía se modela con auto-FK, sin tabla puente.</li>
+</ul>
+</article>
+<article class="table-card" id="t-tbd_products_categories" data-search="tbd_products_categories catalogo tabla puente n:m entre productos y categorías. category_id categoría asociada; parte de la pk y fk a tbc_categories. product_id producto asociado; parte de la pk y fk a tb_products. status vigencia de la asociación: 1 vigente, 0 histórica. creation_date fecha y hora de creación de la asociación. last_update fecha y hora de la última modificación.">
+<div class="table-head">
+<h3><a href="#t-tbd_products_categories">tbd_products_categories</a></h3>
+<div class="chips"><span class="chip"><b>8,154</b> filas</span><span class="chip"><b>5</b> columnas</span><span class="chip">InnoDB</span></div>
+</div>
+<div class="purpose">Tabla puente N:M entre productos y categorías.</div>
+<div class="meta-line"><span class="chip">PK: category_ID, product_ID</span><span class="chip">utf8mb4_0900_ai_ci</span></div>
+<div class="table-wrap"><table class="cols-table"><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Clave</th><th>Default</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>category_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="badge k-pk">PK</span><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tbc_categories.ID</code></td><td>Categoría asociada; parte de la PK y FK a tbc_categories.</td></tr>
+<tr><td class="num">2</td><td><code>product_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="badge k-pk">PK</span><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_products.ID</code></td><td>Producto asociado; parte de la PK y FK a tb_products.</td></tr>
+<tr><td class="num">3</td><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>b'1'</code></td><td>—</td><td>Vigencia de la asociación: 1 vigente, 0 histórica.</td></tr>
+<tr><td class="num">4</td><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de creación de la asociación.</td></tr>
+<tr><td class="num">5</td><td><code>last_update</code></td><td><code>datetime</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">ON UPDATE CURRENT_TIMESTAMP</div></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>—</code></td><td>—</td><td>Fecha y hora de la última modificación.</td></tr>
+</tbody></table></div>
+<div class="subhead">Claves foráneas</div><ul class="fk-list">
+<li><b>fk_category</b> · (category_ID) → <b>tbc_categories</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+<li><b>fk_product</b> · (product_ID) → <b>tb_products</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+</ul>
+<div class="subhead">Índices</div><ul class="fk-list">
+<li><b>fk_product</b> · INDEX (product_ID)</li>
+<li><b>PRIMARY</b> · UNIQUE (category_ID, product_ID)</li>
+</ul>
+<div class="subhead">Notas</div><ul class="notes">
+<li>PK compuesta (category_ID, product_ID): un producto puede estar en varias categorías y una categoría agrupa varios productos.</li>
+<li>No tiene columnas propias de negocio salvo status y fechas.</li>
+</ul>
+</article>
+<article class="table-card" id="t-tbd_produtcs_users_providers" data-search="tbd_produtcs_users_providers catalogo tabla puente n:m que declara qué usuario provee qué producto y con qué tipo de propiedad. user_id usuario proveedor; parte de la pk y fk a tb_users. product_id producto ofrecido; parte de la pk y fk a tb_products. type_ownership tipo de relación comercial: owner, reseller o distributor. status vigencia de la relación: 1 activa, 0 terminada. avalaible_date fecha desde la que el producto está disponible (errata en el nombre: &quot;avalaible&quot;). creation_date fecha y hora de creación de la relación. last_date fecha y hora de la última actualización de la relación.">
+<div class="table-head">
+<h3><a href="#t-tbd_produtcs_users_providers">tbd_produtcs_users_providers</a></h3>
+<div class="chips"><span class="chip"><b>17</b> filas</span><span class="chip"><b>7</b> columnas</span><span class="chip">InnoDB</span></div>
+</div>
+<div class="purpose">Tabla puente N:M que declara qué usuario provee qué producto y con qué tipo de propiedad.</div>
+<div class="meta-line"><span class="chip">PK: user_ID, product_ID</span><span class="chip">utf8mb4_0900_ai_ci</span></div>
+<div class="table-wrap"><table class="cols-table"><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Clave</th><th>Default</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>user_ID</code></td><td><code>int</code></td><td>No</td><td><span class="badge k-pk">PK</span><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_users.ID</code></td><td>Usuario proveedor; parte de la PK y FK a tb_users.</td></tr>
+<tr><td class="num">2</td><td><code>product_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="badge k-pk">PK</span><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_products.ID</code></td><td>Producto ofrecido; parte de la PK y FK a tb_products.</td></tr>
+<tr><td class="num">3</td><td><code>type_ownership</code></td><td><code>enum('Owner','Reseller','Distributor')</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Tipo de relación comercial: Owner, Reseller o Distributor.</td></tr>
+<tr><td class="num">4</td><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>b'1'</code></td><td>—</td><td>Vigencia de la relación: 1 activa, 0 terminada.</td></tr>
+<tr><td class="num">5</td><td><code>avalaible_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>—</code></td><td>—</td><td>Fecha desde la que el producto está disponible (errata en el nombre: &quot;avalaible&quot;).</td></tr>
+<tr><td class="num">6</td><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de creación de la relación.</td></tr>
+<tr><td class="num">7</td><td><code>last_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de la última actualización de la relación.</td></tr>
+</tbody></table></div>
+<div class="subhead">Claves foráneas</div><ul class="fk-list">
+<li><b>fk_products2</b> · (product_ID) → <b>tb_products</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+<li><b>fk_user1</b> · (user_ID) → <b>tb_users</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+</ul>
+<div class="subhead">Índices</div><ul class="fk-list">
+<li><b>fk_products2</b> · INDEX (product_ID)</li>
+<li><b>PRIMARY</b> · UNIQUE (user_ID, product_ID)</li>
+</ul>
+<div class="subhead">Notas</div><ul class="notes">
+<li>PK compuesta (user_ID, product_ID); el nombre de la tabla contiene la errata &quot;produtcs&quot;.</li>
+<li>Es el destino de la FK compuesta de tbd_carts_items, que garantiza que el producto del carrito pertenece a ese proveedor.</li>
+</ul>
+</article>
+<article class="table-card" id="t-tbd_users_wishlist_products" data-search="tbd_users_wishlist_products catalogo lista de deseos: productos guardados por cada usuario. user_id usuario dueño de la lista; parte de la pk y fk a tb_users. product_id producto guardado; parte de la pk y fk a tb_products. status vigencia del favorito: 1 activo, 0 eliminado lógicamente. creation_date fecha y hora en que se guardó el producto. last_update fecha y hora de la última modificación.">
+<div class="table-head">
+<h3><a href="#t-tbd_users_wishlist_products">tbd_users_wishlist_products</a></h3>
+<div class="chips"><span class="chip"><b>0</b> filas</span><span class="chip"><b>5</b> columnas</span><span class="chip">InnoDB</span></div>
+</div>
+<div class="purpose">Lista de deseos: productos guardados por cada usuario.</div>
+<div class="meta-line"><span class="chip">PK: user_ID, product_ID</span><span class="chip">utf8mb4_0900_ai_ci</span></div>
+<div class="table-wrap"><table class="cols-table"><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Clave</th><th>Default</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>user_ID</code></td><td><code>int</code></td><td>No</td><td><span class="badge k-pk">PK</span><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_users.ID</code></td><td>Usuario dueño de la lista; parte de la PK y FK a tb_users.</td></tr>
+<tr><td class="num">2</td><td><code>product_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="badge k-pk">PK</span><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_products.ID</code></td><td>Producto guardado; parte de la PK y FK a tb_products.</td></tr>
+<tr><td class="num">3</td><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>b'1'</code></td><td>—</td><td>Vigencia del favorito: 1 activo, 0 eliminado lógicamente.</td></tr>
+<tr><td class="num">4</td><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora en que se guardó el producto.</td></tr>
+<tr><td class="num">5</td><td><code>last_update</code></td><td><code>datetime</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">ON UPDATE CURRENT_TIMESTAMP</div></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de la última modificación.</td></tr>
+</tbody></table></div>
+<div class="subhead">Claves foráneas</div><ul class="fk-list">
+<li><b>fk_products1</b> · (product_ID) → <b>tb_products</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+<li><b>fk_user2</b> · (user_ID) → <b>tb_users</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+</ul>
+<div class="subhead">Índices</div><ul class="fk-list">
+<li><b>fk_products1</b> · INDEX (product_ID)</li>
+<li><b>PRIMARY</b> · UNIQUE (user_ID, product_ID)</li>
+</ul>
+<div class="subhead">Notas</div><ul class="notes">
+<li>PK compuesta (user_ID, product_ID); hoy la tabla está vacía.</li>
+<li>Un producto solo puede aparecer una vez por usuario.</li>
+</ul>
+</article>
+</section>
+<section id="d-carrito" class="d-carrito">
+<div class="domain-head"><div class="domain-dot"></div><h2><span class="num">06</span>Carrito</h2></div>
+<p class="lead">Carrito único por usuario y sus líneas, ligadas al producto y a su proveedor.</p>
+<div class="domain-stats">2 tablas · 10 columnas · 27 filas · 3 FK · 1 CHECK</div>
+<article class="table-card" id="t-tb_carts" data-search="tb_carts carrito carrito de compras de un usuario. la restricción unique sobre user_id impide más de un carrito por cuenta. id identificador del carrito. user_id dueño del carrito; único y fk a tb_users. status estado lógico del carrito: 1 abierto, 0 cerrado o descartado. creation_date fecha y hora de apertura. last_update fecha y hora de la última modificación.">
+<div class="table-head">
+<h3><a href="#t-tb_carts">tb_carts</a></h3>
+<div class="chips"><span class="chip"><b>5</b> filas</span><span class="chip"><b>5</b> columnas</span><span class="chip">InnoDB</span><span class="chip"><b>1</b> únicas</span></div>
+</div>
+<div class="purpose">Carrito de compras de un usuario. La restricción UNIQUE sobre user_ID impide más de un carrito por cuenta.</div>
+<div class="meta-line"><span class="chip">PK: ID</span><span class="chip">UK uk_cart_user(user_ID)</span><span class="chip">utf8mb4_0900_ai_ci</span></div>
+<div class="table-wrap"><table class="cols-table"><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Clave</th><th>Default</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>ID</code></td><td><code>int unsigned</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">AUTO_INCREMENT</div></td><td>No</td><td><span class="badge k-pk">PK</span></td><td><code>—</code></td><td>—</td><td>Identificador del carrito.</td></tr>
+<tr><td class="num">2</td><td><code>user_ID</code></td><td><code>int</code></td><td>No</td><td><span class="badge k-uk">UK</span><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_users.ID</code></td><td>Dueño del carrito; único y FK a tb_users.</td></tr>
+<tr><td class="num">3</td><td><code>status</code></td><td><code>bit(1)</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>b'1'</code></td><td>—</td><td>Estado lógico del carrito: 1 abierto, 0 cerrado o descartado.</td></tr>
+<tr><td class="num">4</td><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de apertura.</td></tr>
+<tr><td class="num">5</td><td><code>last_update</code></td><td><code>datetime</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">ON UPDATE CURRENT_TIMESTAMP</div></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Fecha y hora de la última modificación.</td></tr>
+</tbody></table></div>
+<div class="subhead">Claves foráneas</div><ul class="fk-list">
+<li><b>tb_carts_ibfk_1</b> · (user_ID) → <b>tb_users</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+</ul>
+<div class="subhead">Índices</div><ul class="fk-list">
+<li><b>PRIMARY</b> · UNIQUE (ID)</li>
+<li><b>uk_cart_user</b> · UNIQUE (user_ID)</li>
+</ul>
+<div class="subhead">Notas</div><ul class="notes">
+<li>user_ID es UNIQUE: relación 1:1 entre usuario y carrito.</li>
+<li>Las líneas viven en tbd_carts_items; el carrito no guarda totales, se calculan al generar el pedido.</li>
+</ul>
+</article>
+<article class="table-card" id="t-tbd_carts_items" data-search="tbd_carts_items carrito líneas del carrito. cada línea identifica producto, proveedor y cantidad. cart_id carrito al que pertenece la línea; parte de la pk y fk a tb_carts. provider_id proveedor del producto; parte de la pk y de la fk compuesta. product_id producto agregado; parte de la pk y de la fk compuesta. quantity piezas solicitadas; debe ser mayor que cero. creation_date fecha y hora en que se agregó la línea.">
+<div class="table-head">
+<h3><a href="#t-tbd_carts_items">tbd_carts_items</a></h3>
+<div class="chips"><span class="chip"><b>22</b> filas</span><span class="chip"><b>5</b> columnas</span><span class="chip">InnoDB</span><span class="chip"><b>1</b> CHECK</span></div>
+</div>
+<div class="purpose">Líneas del carrito. Cada línea identifica producto, proveedor y cantidad.</div>
+<div class="meta-line"><span class="chip">PK: cart_ID, provider_ID, product_ID</span><span class="chip">utf8mb4_0900_ai_ci</span></div>
+<div class="table-wrap"><table class="cols-table"><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Clave</th><th>Default</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>cart_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="badge k-pk">PK</span><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_carts.ID</code></td><td>Carrito al que pertenece la línea; parte de la PK y FK a tb_carts.</td></tr>
+<tr><td class="num">2</td><td><code>provider_ID</code></td><td><code>int</code></td><td>No</td><td><span class="badge k-pk">PK</span><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tbd_produtcs_users_providers.user_ID</code></td><td>Proveedor del producto; parte de la PK y de la FK compuesta.</td></tr>
+<tr><td class="num">3</td><td><code>product_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="badge k-pk">PK</span><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tbd_produtcs_users_providers.product_ID</code></td><td>Producto agregado; parte de la PK y de la FK compuesta.</td></tr>
+<tr><td class="num">4</td><td><code>quantity</code></td><td><code>int unsigned</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>1</code></td><td>—</td><td>Piezas solicitadas; debe ser mayor que cero.</td></tr>
+<tr><td class="num">5</td><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora en que se agregó la línea.</td></tr>
+</tbody></table></div>
+<div class="subhead">Claves foráneas</div><ul class="fk-list">
+<li><b>fk_cart_items_cart</b> · (cart_ID) → <b>tb_carts</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+<li><b>fk_cart_items_provider_product</b> · (provider_ID, product_ID) → <b>tbd_produtcs_users_providers</b>(user_ID, product_ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+</ul>
+<div class="subhead">CHECK</div><ul class="fk-list">
+<li><b>chk_cart_quantity</b> · <code>(`quantity` &gt; 0)</code></li>
+</ul>
+<div class="subhead">Índices</div><ul class="fk-list">
+<li><b>fk_cart_items_provider_product</b> · INDEX (provider_ID, product_ID)</li>
+<li><b>PRIMARY</b> · UNIQUE (cart_ID, provider_ID, product_ID)</li>
+</ul>
+<div class="subhead">Notas</div><ul class="notes">
+<li>PK compuesta (cart_ID, provider_ID, product_ID): un producto no se repite en el mismo carrito.</li>
+<li>La FK compuesta (provider_ID, product_ID) obliga a que el par exista en tbd_produtcs_users_providers.</li>
+<li>CHECK quantity &gt; 0.</li>
+</ul>
+</article>
+</section>
+<section id="d-pedidos" class="d-pedidos">
+<div class="domain-head"><div class="domain-dot"></div><h2><span class="num">07</span>Pedidos</h2></div>
+<p class="lead">Cabecera del pedido por vendedor y líneas con snapshot de nombre y precio.</p>
+<div class="domain-stats">2 tablas · 17 columnas · 27 filas · 4 FK · 4 CHECK</div>
+<article class="table-card" id="t-tb_buyer_orders" data-search="tb_buyer_orders pedidos cabecera del pedido de compra. cada pedido pertenece a un vendedor (seller_id) y conserva subtotal y costo de envío. id identificador del pedido. seller_id usuario vendedor responsable del pedido; fk a tb_users. subtotal suma de las líneas antes del envío, en mxn. shipping_cost costo de envío cobrado al comprador. fulfillment_status etapa logística: pending, accepted, preparing, sent, delivered, canceled o returned. status vigencia del pedido: 1 activo, 0 anulado lógicamente. creation_date fecha y hora de creación del pedido. last_update fecha y hora de la última modificación.">
+<div class="table-head">
+<h3><a href="#t-tb_buyer_orders">tb_buyer_orders</a></h3>
+<div class="chips"><span class="chip"><b>5</b> filas</span><span class="chip"><b>8</b> columnas</span><span class="chip">InnoDB</span><span class="chip"><b>2</b> CHECK</span></div>
+</div>
+<div class="purpose">Cabecera del pedido de compra. Cada pedido pertenece a un vendedor (seller_ID) y conserva subtotal y costo de envío.</div>
+<div class="meta-line"><span class="chip">PK: ID</span><span class="chip">utf8mb4_0900_ai_ci</span></div>
+<div class="table-wrap"><table class="cols-table"><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Clave</th><th>Default</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>ID</code></td><td><code>int unsigned</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">AUTO_INCREMENT</div></td><td>No</td><td><span class="badge k-pk">PK</span></td><td><code>—</code></td><td>—</td><td>Identificador del pedido.</td></tr>
+<tr><td class="num">2</td><td><code>seller_ID</code></td><td><code>int</code></td><td>No</td><td><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_users.ID</code></td><td>Usuario vendedor responsable del pedido; FK a tb_users.</td></tr>
+<tr><td class="num">3</td><td><code>subtotal</code></td><td><code>decimal(12,2)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>0.00</code></td><td>—</td><td>Suma de las líneas antes del envío, en MXN.</td></tr>
+<tr><td class="num">4</td><td><code>shipping_cost</code></td><td><code>decimal(12,2)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>0.00</code></td><td>—</td><td>Costo de envío cobrado al comprador.</td></tr>
+<tr><td class="num">5</td><td><code>fulfillment_status</code></td><td><code>enum('Pending','Accepted','Preparing','Sent','Delivered','Canceled','Returned')</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>Pending</code></td><td>—</td><td>Etapa logística: Pending, Accepted, Preparing, Sent, Delivered, Canceled o Returned.</td></tr>
+<tr><td class="num">6</td><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>b'1'</code></td><td>—</td><td>Vigencia del pedido: 1 activo, 0 anulado lógicamente.</td></tr>
+<tr><td class="num">7</td><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de creación del pedido.</td></tr>
+<tr><td class="num">8</td><td><code>last_update</code></td><td><code>datetime</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">ON UPDATE CURRENT_TIMESTAMP</div></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Fecha y hora de la última modificación.</td></tr>
+</tbody></table></div>
+<div class="subhead">Claves foráneas</div><ul class="fk-list">
+<li><b>tb_buyer_orders_ibfk_1</b> · (seller_ID) → <b>tb_users</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+</ul>
+<div class="subhead">CHECK</div><ul class="fk-list">
+<li><b>tb_buyer_orders_chk_1</b> · <code>(`subtotal` &gt;= 0)</code></li>
+<li><b>tb_buyer_orders_chk_2</b> · <code>(`shipping_cost` &gt;= 0)</code></li>
+</ul>
+<div class="subhead">Índices</div><ul class="fk-list">
+<li><b>PRIMARY</b> · UNIQUE (ID)</li>
+<li><b>seller_ID</b> · INDEX (seller_ID)</li>
+</ul>
+<div class="subhead">Notas</div><ul class="notes">
+<li>seller_ID apunta a tb_users: el vendedor es un usuario, normalmente el proveedor.</li>
+<li>fulfillment_status describe el avance logístico; status es la vigencia lógica del registro.</li>
+<li>CHECK subtotal &gt;= 0 y shipping_cost &gt;= 0.</li>
+</ul>
+</article>
+<article class="table-card" id="t-tbd_order_items" data-search="tbd_order_items pedidos líneas del pedido con snapshot del nombre y del precio unitario al momento de la compra. id identificador de la línea de pedido. seller_order_id pedido al que pertenece; fk a tb_buyer_orders. product_id producto comprado; fk a tb_products. provider_id proveedor que surte la línea; fk a tb_users. product_name nombre del producto copiado al momento de la compra. quantity piezas compradas; mayor que cero. unit_price precio unitario congelado al momento de la compra. subtotal importe de la línea; columna generada como quantity * unit_price. creation_date fecha y hora de creación de la línea.">
+<div class="table-head">
+<h3><a href="#t-tbd_order_items">tbd_order_items</a></h3>
+<div class="chips"><span class="chip"><b>22</b> filas</span><span class="chip"><b>9</b> columnas</span><span class="chip">InnoDB</span><span class="chip"><b>2</b> CHECK</span></div>
+</div>
+<div class="purpose">Líneas del pedido con snapshot del nombre y del precio unitario al momento de la compra.</div>
+<div class="meta-line"><span class="chip">PK: ID</span><span class="chip">utf8mb4_0900_ai_ci</span></div>
+<div class="table-wrap"><table class="cols-table"><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Clave</th><th>Default</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>ID</code></td><td><code>int unsigned</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">AUTO_INCREMENT</div></td><td>No</td><td><span class="badge k-pk">PK</span></td><td><code>—</code></td><td>—</td><td>Identificador de la línea de pedido.</td></tr>
+<tr><td class="num">2</td><td><code>seller_order_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_buyer_orders.ID</code></td><td>Pedido al que pertenece; FK a tb_buyer_orders.</td></tr>
+<tr><td class="num">3</td><td><code>product_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_products.ID</code></td><td>Producto comprado; FK a tb_products.</td></tr>
+<tr><td class="num">4</td><td><code>provider_ID</code></td><td><code>int</code></td><td>No</td><td><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_users.ID</code></td><td>Proveedor que surte la línea; FK a tb_users.</td></tr>
+<tr><td class="num">5</td><td><code>product_name</code></td><td><code>varchar(255)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>—</code></td><td>—</td><td>Nombre del producto copiado al momento de la compra.</td></tr>
+<tr><td class="num">6</td><td><code>quantity</code></td><td><code>int unsigned</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>—</code></td><td>—</td><td>Piezas compradas; mayor que cero.</td></tr>
+<tr><td class="num">7</td><td><code>unit_price</code></td><td><code>decimal(12,2)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>—</code></td><td>—</td><td>Precio unitario congelado al momento de la compra.</td></tr>
+<tr><td class="num">8</td><td><code>subtotal</code></td><td><code>decimal(12,2)</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">GENERADO (`quantity` * `unit_price`)</div></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Importe de la línea; columna generada como quantity * unit_price.</td></tr>
+<tr><td class="num">9</td><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de creación de la línea.</td></tr>
+</tbody></table></div>
+<div class="subhead">Claves foráneas</div><ul class="fk-list">
+<li><b>fk_order_items_order</b> · (seller_order_ID) → <b>tb_buyer_orders</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+<li><b>fk_order_items_product</b> · (product_ID) → <b>tb_products</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+<li><b>fk_order_items_provider</b> · (provider_ID) → <b>tb_users</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+</ul>
+<div class="subhead">CHECK</div><ul class="fk-list">
+<li><b>chk_order_items_quantity</b> · <code>(`quantity` &gt; 0)</code></li>
+<li><b>chk_order_items_unit_price</b> · <code>(`unit_price` &gt;= 0)</code></li>
+</ul>
+<div class="subhead">Índices</div><ul class="fk-list">
+<li><b>PRIMARY</b> · UNIQUE (ID)</li>
+<li><b>product_ID</b> · INDEX (product_ID)</li>
+<li><b>provider_ID</b> · INDEX (provider_ID)</li>
+<li><b>seller_order_ID</b> · INDEX (seller_order_ID)</li>
+</ul>
+<div class="subhead">Notas</div><ul class="notes">
+<li>subtotal es una columna generada STORED: quantity * unit_price.</li>
+<li>product_name y unit_price congelan el catálogo para que cambios posteriores no alteren el histórico.</li>
+<li>CHECK quantity &gt; 0 y unit_price &gt;= 0.</li>
+</ul>
+</article>
+</section>
+<section id="d-pagos" class="d-pagos">
+<div class="domain-head"><div class="domain-dot"></div><h2><span class="num">08</span>Pagos y métodos</h2></div>
+<p class="lead">Catálogo de métodos, métodos guardados por usuario, pagos por pedido y sus transacciones.</p>
+<div class="domain-stats">5 tablas · 48 columnas · 31 filas · 6 FK · 3 CHECK</div>
+<article class="table-card" id="t-tbc_payment_methods" data-search="tbc_payment_methods pagos catálogo de tipos de método de pago disponibles (tarjeta, spei, efectivo, cupón). id identificador del tipo de método. code código corto único del método (por ejemplo card, spei, cash). description descripción legible del método. status vigencia del método: 1 disponible, 0 descontinuado. creation_date fecha y hora de alta. last_update fecha y hora de la última modificación.">
+<div class="table-head">
+<h3><a href="#t-tbc_payment_methods">tbc_payment_methods</a></h3>
+<div class="chips"><span class="chip"><b>4</b> filas</span><span class="chip"><b>6</b> columnas</span><span class="chip">InnoDB</span><span class="chip"><b>1</b> únicas</span></div>
+</div>
+<div class="purpose">Catálogo de tipos de método de pago disponibles (tarjeta, SPEI, efectivo, cupón).</div>
+<div class="meta-line"><span class="chip">PK: ID</span><span class="chip">UK code_UNIQUE(code)</span><span class="chip">utf8mb4_0900_ai_ci</span></div>
+<div class="table-wrap"><table class="cols-table"><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Clave</th><th>Default</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>ID</code></td><td><code>int unsigned</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">AUTO_INCREMENT</div></td><td>No</td><td><span class="badge k-pk">PK</span></td><td><code>—</code></td><td>—</td><td>Identificador del tipo de método.</td></tr>
+<tr><td class="num">2</td><td><code>code</code></td><td><code>varchar(30)</code></td><td>No</td><td><span class="badge k-uk">UK</span></td><td><code>—</code></td><td>—</td><td>Código corto único del método (por ejemplo CARD, SPEI, CASH).</td></tr>
+<tr><td class="num">3</td><td><code>description</code></td><td><code>text</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>—</code></td><td>—</td><td>Descripción legible del método.</td></tr>
+<tr><td class="num">4</td><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>b'1'</code></td><td>—</td><td>Vigencia del método: 1 disponible, 0 descontinuado.</td></tr>
+<tr><td class="num">5</td><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de alta.</td></tr>
+<tr><td class="num">6</td><td><code>last_update</code></td><td><code>datetime</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">ON UPDATE CURRENT_TIMESTAMP</div></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de la última modificación.</td></tr>
+</tbody></table></div>
+<div class="subhead">Índices</div><ul class="fk-list">
+<li><b>code_UNIQUE</b> · UNIQUE (code)</li>
+<li><b>PRIMARY</b> · UNIQUE (ID)</li>
+</ul>
+<div class="subhead">Notas</div><ul class="notes">
+<li>code es único y es la clave de negocio; ID es la clave técnica.</li>
+<li>Es el catálogo vigente que usa tbd_user_payment_methods.</li>
+</ul>
+</article>
+<article class="table-card" id="t-tbd_user_payment_methods" data-search="tbd_user_payment_methods pagos métodos de pago guardados por cada usuario, con referencia tokenizada, últimos cuatro dígitos y marca de predeterminado. id identificador del método guardado. user_id dueño del método; fk a tb_users. payment_method_type_id tipo de método; fk a tbc_payment_methods. provider emisor o proveedor del instrumento (bbva, santander, spin, giftcard...). provider_method_ref referencia tokenizada del instrumento en el proveedor. label etiqueta visible para el usuario (por ejemplo &quot;tarjeta de débito bbva&quot;). last_four últimos cuatro dígitos de la tarjeta o cuenta. is_default 1 si es el método predeterminado del usuario; 0 en caso contrario. status vigencia del método: 1 activo, 0 eliminado lógicamente. creation_date fecha y hora de alta del método. last_update fecha y hora de la última modificación.">
+<div class="table-head">
+<h3><a href="#t-tbd_user_payment_methods">tbd_user_payment_methods</a></h3>
+<div class="chips"><span class="chip"><b>5</b> filas</span><span class="chip"><b>11</b> columnas</span><span class="chip">InnoDB</span><span class="chip"><b>1</b> únicas</span></div>
+</div>
+<div class="purpose">Métodos de pago guardados por cada usuario, con referencia tokenizada, últimos cuatro dígitos y marca de predeterminado.</div>
+<div class="meta-line"><span class="chip">PK: ID</span><span class="chip">UK uk_provider_method(provider, provider_method_ref)</span><span class="chip">utf8mb4_0900_ai_ci</span></div>
+<div class="table-wrap"><table class="cols-table"><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Clave</th><th>Default</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>ID</code></td><td><code>bigint unsigned</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">AUTO_INCREMENT</div></td><td>No</td><td><span class="badge k-pk">PK</span></td><td><code>—</code></td><td>—</td><td>Identificador del método guardado.</td></tr>
+<tr><td class="num">2</td><td><code>user_ID</code></td><td><code>int</code></td><td>No</td><td><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_users.ID</code></td><td>Dueño del método; FK a tb_users.</td></tr>
+<tr><td class="num">3</td><td><code>payment_method_type_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tbc_payment_methods.ID</code></td><td>Tipo de método; FK a tbc_payment_methods.</td></tr>
+<tr><td class="num">4</td><td><code>provider</code></td><td><code>varchar(50)</code></td><td>No</td><td><span class="badge k-uk">UK</span></td><td><code>—</code></td><td>—</td><td>Emisor o proveedor del instrumento (BBVA, Santander, Spin, GiftCard...).</td></tr>
+<tr><td class="num">5</td><td><code>provider_method_ref</code></td><td><code>varchar(255)</code></td><td>No</td><td><span class="badge k-uk">UK</span></td><td><code>—</code></td><td>—</td><td>Referencia tokenizada del instrumento en el proveedor.</td></tr>
+<tr><td class="num">6</td><td><code>label</code></td><td><code>varchar(100)</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Etiqueta visible para el usuario (por ejemplo &quot;Tarjeta de débito BBVA&quot;).</td></tr>
+<tr><td class="num">7</td><td><code>last_four</code></td><td><code>char(4)</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Últimos cuatro dígitos de la tarjeta o cuenta.</td></tr>
+<tr><td class="num">8</td><td><code>is_default</code></td><td><code>tinyint(1)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>0</code></td><td>—</td><td>1 si es el método predeterminado del usuario; 0 en caso contrario.</td></tr>
+<tr><td class="num">9</td><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>b'1'</code></td><td>—</td><td>Vigencia del método: 1 activo, 0 eliminado lógicamente.</td></tr>
+<tr><td class="num">10</td><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de alta del método.</td></tr>
+<tr><td class="num">11</td><td><code>last_update</code></td><td><code>datetime</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">ON UPDATE CURRENT_TIMESTAMP</div></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Fecha y hora de la última modificación.</td></tr>
+</tbody></table></div>
+<div class="subhead">Claves foráneas</div><ul class="fk-list">
+<li><b>fk_user_payment_methods</b> · (payment_method_type_ID) → <b>tbc_payment_methods</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+<li><b>fk_user_payment_methods_user</b> · (user_ID) → <b>tb_users</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+</ul>
+<div class="subhead">Índices</div><ul class="fk-list">
+<li><b>fk_user_payment_methods</b> · INDEX (payment_method_type_ID)</li>
+<li><b>fk_user_payment_methods_user</b> · INDEX (user_ID)</li>
+<li><b>PRIMARY</b> · UNIQUE (ID)</li>
+<li><b>uk_provider_method</b> · UNIQUE (provider, provider_method_ref)</li>
+</ul>
+<div class="subhead">Notas</div><ul class="notes">
+<li>UNIQUE (provider, provider_method_ref) evita duplicar el mismo instrumento.</li>
+<li>payment_method_type_ID apunta al catálogo tbc_payment_methods.</li>
+<li>Solo se guardan los últimos cuatro dígitos; no se almacena el PAN completo.</li>
+</ul>
+</article>
+<article class="table-card" id="t-tb_payments" data-search="tb_payments pagos pagos aplicados a un pedido. un pedido puede tener varios pagos (por ejemplo, seis mensualidades). id identificador del pago. order_id pedido que se está pagando; fk a tb_buyer_orders. amount importe del pago en mxn; mayor que cero. currency moneda iso 4217; por defecto mxn. payment_method medio utilizado: card, spei, transfer o cash. provider emisor o pasarela que procesa el pago; parte de la clave única. provider_reference referencia única del proveedor para conciliar el pago. payment_status estado: pending, authorized, paid, failed, refunded o partiallyrefunded. creation_date fecha y hora de creación del pago. paid_date fecha y hora de confirmación del pago; nula mientras no se cobra. last_update fecha y hora de la última modificación.">
+<div class="table-head">
+<h3><a href="#t-tb_payments">tb_payments</a></h3>
+<div class="chips"><span class="chip"><b>10</b> filas</span><span class="chip"><b>11</b> columnas</span><span class="chip">InnoDB</span><span class="chip"><b>1</b> únicas</span><span class="chip"><b>1</b> CHECK</span></div>
+</div>
+<div class="purpose">Pagos aplicados a un pedido. Un pedido puede tener varios pagos (por ejemplo, seis mensualidades).</div>
+<div class="meta-line"><span class="chip">PK: ID</span><span class="chip">UK uk_payment_reference(provider, provider_reference)</span><span class="chip">utf8mb4_0900_ai_ci</span></div>
+<div class="table-wrap"><table class="cols-table"><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Clave</th><th>Default</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>ID</code></td><td><code>int unsigned</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">AUTO_INCREMENT</div></td><td>No</td><td><span class="badge k-pk">PK</span></td><td><code>—</code></td><td>—</td><td>Identificador del pago.</td></tr>
+<tr><td class="num">2</td><td><code>order_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_buyer_orders.ID</code></td><td>Pedido que se está pagando; FK a tb_buyer_orders.</td></tr>
+<tr><td class="num">3</td><td><code>amount</code></td><td><code>decimal(12,2)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>—</code></td><td>—</td><td>Importe del pago en MXN; mayor que cero.</td></tr>
+<tr><td class="num">4</td><td><code>currency</code></td><td><code>char(3)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>MXN</code></td><td>—</td><td>Moneda ISO 4217; por defecto MXN.</td></tr>
+<tr><td class="num">5</td><td><code>payment_method</code></td><td><code>enum('Card','SPEI','Transfer','Cash')</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>—</code></td><td>—</td><td>Medio utilizado: Card, SPEI, Transfer o Cash.</td></tr>
+<tr><td class="num">6</td><td><code>provider</code></td><td><code>varchar(50)</code></td><td>Sí</td><td><span class="badge k-uk">UK</span></td><td><code>NULL</code></td><td>—</td><td>Emisor o pasarela que procesa el pago; parte de la clave única.</td></tr>
+<tr><td class="num">7</td><td><code>provider_reference</code></td><td><code>varchar(150)</code></td><td>Sí</td><td><span class="badge k-uk">UK</span></td><td><code>NULL</code></td><td>—</td><td>Referencia única del proveedor para conciliar el pago.</td></tr>
+<tr><td class="num">8</td><td><code>payment_status</code></td><td><code>enum('Pending','Authorized','Paid','Failed','Refunded','PartiallyRefunded')</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>Pending</code></td><td>—</td><td>Estado: Pending, Authorized, Paid, Failed, Refunded o PartiallyRefunded.</td></tr>
+<tr><td class="num">9</td><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de creación del pago.</td></tr>
+<tr><td class="num">10</td><td><code>paid_date</code></td><td><code>datetime</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Fecha y hora de confirmación del pago; nula mientras no se cobra.</td></tr>
+<tr><td class="num">11</td><td><code>last_update</code></td><td><code>datetime</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">ON UPDATE CURRENT_TIMESTAMP</div></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Fecha y hora de la última modificación.</td></tr>
+</tbody></table></div>
+<div class="subhead">Claves foráneas</div><ul class="fk-list">
+<li><b>fk_payments_buyer_orders</b> · (order_ID) → <b>tb_buyer_orders</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+</ul>
+<div class="subhead">CHECK</div><ul class="fk-list">
+<li><b>chk_payment_amount</b> · <code>(`amount` &gt; 0)</code></li>
+</ul>
+<div class="subhead">Índices</div><ul class="fk-list">
+<li><b>fk_payments_buyer_orders</b> · INDEX (order_ID)</li>
+<li><b>PRIMARY</b> · UNIQUE (ID)</li>
+<li><b>uk_payment_reference</b> · UNIQUE (provider, provider_reference)</li>
+</ul>
+<div class="subhead">Notas</div><ul class="notes">
+<li>UNIQUE (provider, provider_reference) evita registrar dos veces la misma referencia del proveedor.</li>
+<li>payment_status usa un enum más amplio que incluye PartiallyRefunded.</li>
+<li>CHECK amount &gt; 0.</li>
+</ul>
+</article>
+<article class="table-card" id="t-tb_payment_transactions" data-search="tb_payment_transactions pagos bitácora de eventos del ciclo de vida de un pago (creación, autorización, captura, rechazo, reembolso). id identificador de la transacción. payment_id pago al que pertenece el evento; fk a tb_payments. event_type evento: created, authorized, captured, failed, refunded o partiallyrefunded. amount importe involucrado en el evento. event_reference referencia de la transacción en el proveedor. remarks notas o motivo del evento, especialmente en rechazos. creation_date fecha y hora en que ocurrió el evento.">
+<div class="table-head">
+<h3><a href="#t-tb_payment_transactions">tb_payment_transactions</a></h3>
+<div class="chips"><span class="chip"><b>12</b> filas</span><span class="chip"><b>7</b> columnas</span><span class="chip">InnoDB</span><span class="chip"><b>1</b> CHECK</span></div>
+</div>
+<div class="purpose">Bitácora de eventos del ciclo de vida de un pago (creación, autorización, captura, rechazo, reembolso).</div>
+<div class="meta-line"><span class="chip">PK: ID</span><span class="chip">utf8mb4_0900_ai_ci</span></div>
+<div class="table-wrap"><table class="cols-table"><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Clave</th><th>Default</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>ID</code></td><td><code>int unsigned</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">AUTO_INCREMENT</div></td><td>No</td><td><span class="badge k-pk">PK</span></td><td><code>—</code></td><td>—</td><td>Identificador de la transacción.</td></tr>
+<tr><td class="num">2</td><td><code>payment_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_payments.ID</code></td><td>Pago al que pertenece el evento; FK a tb_payments.</td></tr>
+<tr><td class="num">3</td><td><code>event_type</code></td><td><code>enum('Created','Authorized','Captured','Failed','Refunded','PartiallyRefunded')</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>—</code></td><td>—</td><td>Evento: Created, Authorized, Captured, Failed, Refunded o PartiallyRefunded.</td></tr>
+<tr><td class="num">4</td><td><code>amount</code></td><td><code>decimal(12,2)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>—</code></td><td>—</td><td>Importe involucrado en el evento.</td></tr>
+<tr><td class="num">5</td><td><code>event_reference</code></td><td><code>varchar(150)</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Referencia de la transacción en el proveedor.</td></tr>
+<tr><td class="num">6</td><td><code>remarks</code></td><td><code>text</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Notas o motivo del evento, especialmente en rechazos.</td></tr>
+<tr><td class="num">7</td><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora en que ocurrió el evento.</td></tr>
+</tbody></table></div>
+<div class="subhead">Claves foráneas</div><ul class="fk-list">
+<li><b>fk_transactions_payments</b> · (payment_ID) → <b>tb_payments</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+</ul>
+<div class="subhead">CHECK</div><ul class="fk-list">
+<li><b>chk_transaction_amount</b> · <code>(`amount` &gt;= 0)</code></li>
+</ul>
+<div class="subhead">Índices</div><ul class="fk-list">
+<li><b>fk_transactions_payments</b> · INDEX (payment_ID)</li>
+<li><b>PRIMARY</b> · UNIQUE (ID)</li>
+</ul>
+<div class="subhead">Notas</div><ul class="notes">
+<li>Cada evento referencia el pago y conserva importe y referencia externa.</li>
+<li>CHECK amount &gt;= 0.</li>
+</ul>
+</article>
+<article class="table-card" id="t-tb_payment_methods" data-search="tb_payment_methods pagos tabla heredada de intentos de pago por pedido. quedó fuera del flujo actual: no tiene filas y su catálogo de tipos no existe en el respaldo. id identificador del intento de pago heredado. order_id pedido asociado; índice sin fk declarada. user_id usuario que intenta pagar; fk a tb_users. payment_method_type_id tipo de método; fk declarada a una tabla inexistente (tbc_payment_methods_types). payment_reference referencia externa del intento de pago. amount importe del intento; check amount &gt; 0. currency moneda iso 4217 de tres letras; por defecto mxn. payment_status estado del intento: pending, authorized, paid, failed, cancelled o refunded. payment_date fecha y hora en que se intentó o confirmó el pago. notes notas libres del intento. status vigencia del registro: 1 activo, 0 descartado. creation_date fecha y hora de creación. last_update fecha y hora de la última modificación.">
+<div class="table-head">
+<h3><a href="#t-tb_payment_methods">tb_payment_methods</a></h3>
+<div class="chips"><span class="chip"><b>0</b> filas</span><span class="chip"><b>13</b> columnas</span><span class="chip">InnoDB</span><span class="chip"><b>1</b> CHECK</span></div>
+</div>
+<div class="purpose">Tabla heredada de intentos de pago por pedido. Quedó fuera del flujo actual: no tiene filas y su catálogo de tipos no existe en el respaldo.</div>
+<div class="meta-line"><span class="chip">PK: ID</span><span class="chip">utf8mb4_0900_ai_ci</span></div>
+<div class="table-wrap"><table class="cols-table"><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Clave</th><th>Default</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>ID</code></td><td><code>int unsigned</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">AUTO_INCREMENT</div></td><td>No</td><td><span class="badge k-pk">PK</span></td><td><code>—</code></td><td>—</td><td>Identificador del intento de pago heredado.</td></tr>
+<tr><td class="num">2</td><td><code>order_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="badge k-idx">IDX</span></td><td><code>—</code></td><td>—</td><td>Pedido asociado; índice sin FK declarada.</td></tr>
+<tr><td class="num">3</td><td><code>user_ID</code></td><td><code>int</code></td><td>No</td><td><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_users.ID</code></td><td>Usuario que intenta pagar; FK a tb_users.</td></tr>
+<tr><td class="num">4</td><td><code>payment_method_type_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tbc_payment_methods_types.ID</code></td><td>Tipo de método; FK declarada a una tabla inexistente (tbc_payment_methods_types).</td></tr>
+<tr><td class="num">5</td><td><code>payment_reference</code></td><td><code>varchar(150)</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Referencia externa del intento de pago.</td></tr>
+<tr><td class="num">6</td><td><code>amount</code></td><td><code>decimal(12,2)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>—</code></td><td>—</td><td>Importe del intento; CHECK amount &gt; 0.</td></tr>
+<tr><td class="num">7</td><td><code>currency</code></td><td><code>char(3)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>MXN</code></td><td>—</td><td>Moneda ISO 4217 de tres letras; por defecto MXN.</td></tr>
+<tr><td class="num">8</td><td><code>payment_status</code></td><td><code>enum('Pending','Authorized','Paid','Failed','Cancelled','Refunded')</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>Pending</code></td><td>—</td><td>Estado del intento: Pending, Authorized, Paid, Failed, Cancelled o Refunded.</td></tr>
+<tr><td class="num">9</td><td><code>payment_date</code></td><td><code>datetime</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Fecha y hora en que se intentó o confirmó el pago.</td></tr>
+<tr><td class="num">10</td><td><code>notes</code></td><td><code>text</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Notas libres del intento.</td></tr>
+<tr><td class="num">11</td><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>b'1'</code></td><td>—</td><td>Vigencia del registro: 1 activo, 0 descartado.</td></tr>
+<tr><td class="num">12</td><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de creación.</td></tr>
+<tr><td class="num">13</td><td><code>last_update</code></td><td><code>datetime</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">ON UPDATE CURRENT_TIMESTAMP</div></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Fecha y hora de la última modificación.</td></tr>
+</tbody></table></div>
+<div class="subhead">Claves foráneas</div><ul class="fk-list">
+<li><b>fk_payment_methods_type</b> · (payment_method_type_ID) → <b>tbc_payment_methods_types</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+<li><b>fk_payment_methods_user</b> · (user_ID) → <b>tb_users</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+</ul>
+<div class="subhead">CHECK</div><ul class="fk-list">
+<li><b>chk_payment_methods_amount</b> · <code>(`amount` &gt; 0)</code></li>
+</ul>
+<div class="subhead">Índices</div><ul class="fk-list">
+<li><b>idx_payment_methods_order</b> · INDEX (order_ID)</li>
+<li><b>idx_payment_methods_type</b> · INDEX (payment_method_type_ID)</li>
+<li><b>idx_payment_methods_user</b> · INDEX (user_ID)</li>
+<li><b>PRIMARY</b> · UNIQUE (ID)</li>
+</ul>
+<div class="subhead">Notas</div><ul class="notes">
+<li>Deuda técnica: la FK fk_payment_methods_type referencia tbc_payment_methods_types, tabla ausente en el respaldo; se creó con FOREIGN_KEY_CHECKS=0.</li>
+<li>order_ID tiene índice pero no FK a tb_buyer_orders.</li>
+<li>El flujo vigente usa tb_payments + tbd_user_payment_methods. Se conserva por compatibilidad histórica.</li>
+</ul>
+</article>
+</section>
+<section id="d-logistica" class="d-logistica">
+<div class="domain-head"><div class="domain-dot"></div><h2><span class="num">09</span>Direcciones y envíos</h2></div>
+<p class="lead">Direcciones etiquetadas con componentes jerárquicos y envíos con transportista y guía.</p>
+<div class="domain-stats">3 tablas · 33 columnas · 45 filas · 5 FK · 4 CHECK</div>
+<article class="table-card" id="t-tb_user_addresses" data-search="tb_user_addresses logistica direcciones de entrega del usuario, etiquetadas (casa, trabajo, casa papas, punto de recolección) y con coordenadas opcionales. id identificador de la dirección. user_id dueño de la dirección; fk a tb_users. address_label etiqueta con la que el usuario reconoce la dirección. recipient_name nombre de quien recibe. recipient_phone teléfono de contacto para la entrega. delivery_instructions indicaciones para el repartidor. latitude latitud geográfica; nula si no se geolocalizó. longitude longitud geográfica; nula si no se geolocalizó. is_default 1 si es la dirección predeterminada; 0 en caso contrario. status vigencia de la dirección: 1 activa, 0 eliminada lógicamente. creation_date fecha y hora de alta. last_update fecha y hora de la última modificación.">
+<div class="table-head">
+<h3><a href="#t-tb_user_addresses">tb_user_addresses</a></h3>
+<div class="chips"><span class="chip"><b>5</b> filas</span><span class="chip"><b>12</b> columnas</span><span class="chip">InnoDB</span><span class="chip"><b>3</b> CHECK</span></div>
+</div>
+<div class="purpose">Direcciones de entrega del usuario, etiquetadas (Casa, Trabajo, Casa Papas, punto de recolección) y con coordenadas opcionales.</div>
+<div class="meta-line"><span class="chip">PK: ID</span><span class="chip">utf8mb4_0900_ai_ci</span></div>
+<div class="table-wrap"><table class="cols-table"><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Clave</th><th>Default</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>ID</code></td><td><code>int unsigned</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">AUTO_INCREMENT</div></td><td>No</td><td><span class="badge k-pk">PK</span></td><td><code>—</code></td><td>—</td><td>Identificador de la dirección.</td></tr>
+<tr><td class="num">2</td><td><code>user_ID</code></td><td><code>int</code></td><td>No</td><td><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_users.ID</code></td><td>Dueño de la dirección; FK a tb_users.</td></tr>
+<tr><td class="num">3</td><td><code>address_label</code></td><td><code>varchar(100)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>—</code></td><td>—</td><td>Etiqueta con la que el usuario reconoce la dirección.</td></tr>
+<tr><td class="num">4</td><td><code>recipient_name</code></td><td><code>varchar(150)</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Nombre de quien recibe.</td></tr>
+<tr><td class="num">5</td><td><code>recipient_phone</code></td><td><code>varchar(25)</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Teléfono de contacto para la entrega.</td></tr>
+<tr><td class="num">6</td><td><code>delivery_instructions</code></td><td><code>varchar(500)</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Indicaciones para el repartidor.</td></tr>
+<tr><td class="num">7</td><td><code>latitude</code></td><td><code>decimal(10,7)</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Latitud geográfica; nula si no se geolocalizó.</td></tr>
+<tr><td class="num">8</td><td><code>longitude</code></td><td><code>decimal(10,7)</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Longitud geográfica; nula si no se geolocalizó.</td></tr>
+<tr><td class="num">9</td><td><code>is_default</code></td><td><code>tinyint(1)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>0</code></td><td>—</td><td>1 si es la dirección predeterminada; 0 en caso contrario.</td></tr>
+<tr><td class="num">10</td><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>b'1'</code></td><td>—</td><td>Vigencia de la dirección: 1 activa, 0 eliminada lógicamente.</td></tr>
+<tr><td class="num">11</td><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de alta.</td></tr>
+<tr><td class="num">12</td><td><code>last_update</code></td><td><code>datetime</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">ON UPDATE CURRENT_TIMESTAMP</div></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Fecha y hora de la última modificación.</td></tr>
+</tbody></table></div>
+<div class="subhead">Claves foráneas</div><ul class="fk-list">
+<li><b>fk_addresses_users</b> · (user_ID) → <b>tb_users</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+</ul>
+<div class="subhead">CHECK</div><ul class="fk-list">
+<li><b>chk_coordinates</b> · <code>(((`latitude` is null) and (`longitude` is null)) or ((`latitude` is not null) and (`longitude` is not null)))</code></li>
+<li><b>chk_latitude</b> · <code>(`latitude` between -(90) and 90)</code></li>
+<li><b>chk_longitude</b> · <code>(`longitude` between -(180) and 180)</code></li>
+</ul>
+<div class="subhead">Índices</div><ul class="fk-list">
+<li><b>idx_user_addresses</b> · INDEX (user_ID)</li>
+<li><b>PRIMARY</b> · UNIQUE (ID)</li>
+</ul>
+<div class="subhead">Notas</div><ul class="notes">
+<li>is_default marca la dirección preferida; no hay restricción que impida varias predeterminadas.</li>
+<li>CHECK de coordenadas: latitud y longitud ambas nulas o ambas presentes, con rangos válidos.</li>
+<li>Los componentes de la dirección viven en tbd_address_components.</li>
+</ul>
+</article>
+<article class="table-card" id="t-tbd_address_components" data-search="tbd_address_components logistica componentes clave-valor de una dirección (calle, número, colonia, ciudad, estado, código postal, país) con jerarquía opcional. id identificador del componente. address_id dirección a la que pertenece; fk a tb_user_addresses. value valor del componente (por ejemplo &quot;av. benito juárez&quot;). component_type tipo de componente (calle, numero, colonia, ciudad, estado, codigo postal, pais). status vigencia del componente: 1 activo, 0 histórico. address_sup_id componente padre dentro de la misma dirección; auto-fk opcional. creation_date fecha y hora de creación. last_update fecha y hora de la última modificación.">
+<div class="table-head">
+<h3><a href="#t-tbd_address_components">tbd_address_components</a></h3>
+<div class="chips"><span class="chip"><b>35</b> filas</span><span class="chip"><b>8</b> columnas</span><span class="chip">InnoDB</span><span class="chip"><b>1</b> únicas</span></div>
+</div>
+<div class="purpose">Componentes clave-valor de una dirección (calle, número, colonia, ciudad, estado, código postal, país) con jerarquía opcional.</div>
+<div class="meta-line"><span class="chip">PK: ID</span><span class="chip">UK uk_address_component(address_ID, ID)</span><span class="chip">utf8mb4_0900_ai_ci</span></div>
+<div class="table-wrap"><table class="cols-table"><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Clave</th><th>Default</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>ID</code></td><td><code>bigint unsigned</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">AUTO_INCREMENT</div></td><td>No</td><td><span class="badge k-pk">PK</span><span class="badge k-uk">UK</span></td><td><code>—</code></td><td>—</td><td>Identificador del componente.</td></tr>
+<tr><td class="num">2</td><td><code>address_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="badge k-uk">UK</span><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_user_addresses.ID</code></td><td>Dirección a la que pertenece; FK a tb_user_addresses.</td></tr>
+<tr><td class="num">3</td><td><code>value</code></td><td><code>varchar(255)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>—</code></td><td>—</td><td>Valor del componente (por ejemplo &quot;Av. Benito Juárez&quot;).</td></tr>
+<tr><td class="num">4</td><td><code>component_type</code></td><td><code>varchar(50)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>—</code></td><td>—</td><td>Tipo de componente (Calle, Numero, Colonia, Ciudad, Estado, Codigo Postal, Pais).</td></tr>
+<tr><td class="num">5</td><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>b'1'</code></td><td>—</td><td>Vigencia del componente: 1 activo, 0 histórico.</td></tr>
+<tr><td class="num">6</td><td><code>address_sup_ID</code></td><td><code>bigint unsigned</code></td><td>Sí</td><td><span class="badge k-fk">FK</span></td><td><code>NULL</code></td><td><code>tbd_address_components.ID</code></td><td>Componente padre dentro de la misma dirección; auto-FK opcional.</td></tr>
+<tr><td class="num">7</td><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de creación.</td></tr>
+<tr><td class="num">8</td><td><code>last_update</code></td><td><code>datetime</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">ON UPDATE CURRENT_TIMESTAMP</div></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Fecha y hora de la última modificación.</td></tr>
+</tbody></table></div>
+<div class="subhead">Claves foráneas</div><ul class="fk-list">
+<li><b>fk_component_address</b> · (address_ID) → <b>tb_user_addresses</b>(ID) · ON DELETE RESTRICT · ON UPDATE NO ACTION</li>
+<li><b>fk_component_parent</b> · (address_ID, address_sup_ID) → <b>tbd_address_components</b>(address_ID, ID) · ON DELETE RESTRICT · ON UPDATE NO ACTION</li>
+</ul>
+<div class="subhead">Índices</div><ul class="fk-list">
+<li><b>idx_address_parent</b> · INDEX (address_ID, address_sup_ID)</li>
+<li><b>PRIMARY</b> · UNIQUE (ID)</li>
+<li><b>uk_address_component</b> · UNIQUE (address_ID, ID)</li>
+</ul>
+<div class="subhead">Notas</div><ul class="notes">
+<li>UNIQUE (address_ID, ID) permite que la auto-FK jerárquica identifique el componente padre dentro de la misma dirección.</li>
+<li>ON DELETE RESTRICT impide borrar una dirección con componentes.</li>
+<li>component_type es texto libre; los valores observados son Calle, Numero, Colonia, Ciudad, Estado, Codigo Postal y Pais.</li>
+</ul>
+</article>
+<article class="table-card" id="t-tb_shipments" data-search="tb_shipments logistica envíos de un pedido, con transportista, guía, costo y fechas de tránsito y entrega. id identificador del envío. buyer_order_id pedido enviado; fk a tb_buyer_orders. address_id dirección de entrega; fk a tb_user_addresses. carrier transportista (dhl, fedex, estafeta...). tracking_number número de guía del transportista. shipping_cost costo del envío. shipment_status estado: pending, preparing, shipped, intransit, delivered, failed o returned. shipped_date fecha y hora de salida. estimated_delivery_date fecha estimada de entrega. delivered_date fecha y hora de entrega confirmada. status vigencia del envío: 1 activo, 0 anulado. creation_date fecha y hora de creación. last_update fecha y hora de la última modificación.">
+<div class="table-head">
+<h3><a href="#t-tb_shipments">tb_shipments</a></h3>
+<div class="chips"><span class="chip"><b>5</b> filas</span><span class="chip"><b>13</b> columnas</span><span class="chip">InnoDB</span><span class="chip"><b>1</b> únicas</span><span class="chip"><b>1</b> CHECK</span></div>
+</div>
+<div class="purpose">Envíos de un pedido, con transportista, guía, costo y fechas de tránsito y entrega.</div>
+<div class="meta-line"><span class="chip">PK: ID</span><span class="chip">UK uk_shipment_tracking(carrier, tracking_number)</span><span class="chip">utf8mb4_0900_ai_ci</span></div>
+<div class="table-wrap"><table class="cols-table"><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Clave</th><th>Default</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>ID</code></td><td><code>int unsigned</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">AUTO_INCREMENT</div></td><td>No</td><td><span class="badge k-pk">PK</span></td><td><code>—</code></td><td>—</td><td>Identificador del envío.</td></tr>
+<tr><td class="num">2</td><td><code>buyer_order_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_buyer_orders.ID</code></td><td>Pedido enviado; FK a tb_buyer_orders.</td></tr>
+<tr><td class="num">3</td><td><code>address_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_user_addresses.ID</code></td><td>Dirección de entrega; FK a tb_user_addresses.</td></tr>
+<tr><td class="num">4</td><td><code>carrier</code></td><td><code>varchar(100)</code></td><td>Sí</td><td><span class="badge k-uk">UK</span></td><td><code>NULL</code></td><td>—</td><td>Transportista (DHL, FedEx, Estafeta...).</td></tr>
+<tr><td class="num">5</td><td><code>tracking_number</code></td><td><code>varchar(150)</code></td><td>Sí</td><td><span class="badge k-uk">UK</span></td><td><code>NULL</code></td><td>—</td><td>Número de guía del transportista.</td></tr>
+<tr><td class="num">6</td><td><code>shipping_cost</code></td><td><code>decimal(12,2)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>0.00</code></td><td>—</td><td>Costo del envío.</td></tr>
+<tr><td class="num">7</td><td><code>shipment_status</code></td><td><code>enum('Pending','Preparing','Shipped','InTransit','Delivered','Failed','Returned')</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>Pending</code></td><td>—</td><td>Estado: Pending, Preparing, Shipped, InTransit, Delivered, Failed o Returned.</td></tr>
+<tr><td class="num">8</td><td><code>shipped_date</code></td><td><code>datetime</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Fecha y hora de salida.</td></tr>
+<tr><td class="num">9</td><td><code>estimated_delivery_date</code></td><td><code>datetime</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Fecha estimada de entrega.</td></tr>
+<tr><td class="num">10</td><td><code>delivered_date</code></td><td><code>datetime</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Fecha y hora de entrega confirmada.</td></tr>
+<tr><td class="num">11</td><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>b'1'</code></td><td>—</td><td>Vigencia del envío: 1 activo, 0 anulado.</td></tr>
+<tr><td class="num">12</td><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de creación.</td></tr>
+<tr><td class="num">13</td><td><code>last_update</code></td><td><code>datetime</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">ON UPDATE CURRENT_TIMESTAMP</div></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Fecha y hora de la última modificación.</td></tr>
+</tbody></table></div>
+<div class="subhead">Claves foráneas</div><ul class="fk-list">
+<li><b>fk_shipments_address</b> · (address_ID) → <b>tb_user_addresses</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+<li><b>fk_shipments_order</b> · (buyer_order_ID) → <b>tb_buyer_orders</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+</ul>
+<div class="subhead">CHECK</div><ul class="fk-list">
+<li><b>chk_shipment_cost</b> · <code>(`shipping_cost` &gt;= 0)</code></li>
+</ul>
+<div class="subhead">Índices</div><ul class="fk-list">
+<li><b>idx_shipment_address</b> · INDEX (address_ID)</li>
+<li><b>idx_shipment_order</b> · INDEX (buyer_order_ID)</li>
+<li><b>PRIMARY</b> · UNIQUE (ID)</li>
+<li><b>uk_shipment_tracking</b> · UNIQUE (carrier, tracking_number)</li>
+</ul>
+<div class="subhead">Notas</div><ul class="notes">
+<li>UNIQUE (carrier, tracking_number) evita duplicar una guía del mismo transportista.</li>
+<li>Un pedido puede tener varios envíos: el principal y los reenvíos por devolución.</li>
+<li>CHECK shipping_cost &gt;= 0.</li>
+</ul>
+</article>
+</section>
+<section id="d-posventa" class="d-posventa">
+<div class="domain-head"><div class="domain-dot"></div><h2><span class="num">10</span>Posventa</h2></div>
+<p class="lead">Devoluciones, cancelaciones, sus artículos y los reembolsos que las liquidan.</p>
+<div class="domain-stats">5 tablas · 59 columnas · 8 filas · 12 FK · 7 CHECK</div>
+<article class="table-card" id="t-tb_returns" data-search="tb_returns posventa solicitudes de devolución por pedido y artículo, con cantidad, motivo y ciclo de estados. id identificador de la devolución. buyer_order_id pedido de origen; fk a tb_buyer_orders. order_item_id línea de pedido devuelta; fk a tbd_order_items. user_id usuario que solicita la devolución; fk a tb_users. quantity piezas devueltas; mayor que cero. return_reason motivo expresado por el cliente. return_status estado: requested, authorized, rejected, intransit, received, inspected o completed. requested_date fecha y hora de la solicitud. received_date fecha y hora en que se recibió el artículo. resolved_date fecha y hora de resolución. resolution_notes notas de la resolución. status vigencia del registro: 1 activo, 0 cancelado lógicamente. creation_date fecha y hora de creación. last_update fecha y hora de la última modificación.">
+<div class="table-head">
+<h3><a href="#t-tb_returns">tb_returns</a></h3>
+<div class="chips"><span class="chip"><b>1</b> filas</span><span class="chip"><b>14</b> columnas</span><span class="chip">InnoDB</span><span class="chip"><b>1</b> CHECK</span></div>
+</div>
+<div class="purpose">Solicitudes de devolución por pedido y artículo, con cantidad, motivo y ciclo de estados.</div>
+<div class="meta-line"><span class="chip">PK: ID</span><span class="chip">utf8mb4_0900_ai_ci</span></div>
+<div class="table-wrap"><table class="cols-table"><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Clave</th><th>Default</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>ID</code></td><td><code>int unsigned</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">AUTO_INCREMENT</div></td><td>No</td><td><span class="badge k-pk">PK</span></td><td><code>—</code></td><td>—</td><td>Identificador de la devolución.</td></tr>
+<tr><td class="num">2</td><td><code>buyer_order_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_buyer_orders.ID</code></td><td>Pedido de origen; FK a tb_buyer_orders.</td></tr>
+<tr><td class="num">3</td><td><code>order_item_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tbd_order_items.ID</code></td><td>Línea de pedido devuelta; FK a tbd_order_items.</td></tr>
+<tr><td class="num">4</td><td><code>user_ID</code></td><td><code>int</code></td><td>No</td><td><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_users.ID</code></td><td>Usuario que solicita la devolución; FK a tb_users.</td></tr>
+<tr><td class="num">5</td><td><code>quantity</code></td><td><code>int unsigned</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>1</code></td><td>—</td><td>Piezas devueltas; mayor que cero.</td></tr>
+<tr><td class="num">6</td><td><code>return_reason</code></td><td><code>varchar(500)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>—</code></td><td>—</td><td>Motivo expresado por el cliente.</td></tr>
+<tr><td class="num">7</td><td><code>return_status</code></td><td><code>enum('Requested','Authorized','Rejected','InTransit','Received','Inspected','Completed')</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>Requested</code></td><td>—</td><td>Estado: Requested, Authorized, Rejected, InTransit, Received, Inspected o Completed.</td></tr>
+<tr><td class="num">8</td><td><code>requested_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de la solicitud.</td></tr>
+<tr><td class="num">9</td><td><code>received_date</code></td><td><code>datetime</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Fecha y hora en que se recibió el artículo.</td></tr>
+<tr><td class="num">10</td><td><code>resolved_date</code></td><td><code>datetime</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Fecha y hora de resolución.</td></tr>
+<tr><td class="num">11</td><td><code>resolution_notes</code></td><td><code>text</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Notas de la resolución.</td></tr>
+<tr><td class="num">12</td><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>b'1'</code></td><td>—</td><td>Vigencia del registro: 1 activo, 0 cancelado lógicamente.</td></tr>
+<tr><td class="num">13</td><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de creación.</td></tr>
+<tr><td class="num">14</td><td><code>last_update</code></td><td><code>datetime</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">ON UPDATE CURRENT_TIMESTAMP</div></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Fecha y hora de la última modificación.</td></tr>
+</tbody></table></div>
+<div class="subhead">Claves foráneas</div><ul class="fk-list">
+<li><b>fk_returns_item</b> · (order_item_ID) → <b>tbd_order_items</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+<li><b>fk_returns_order</b> · (buyer_order_ID) → <b>tb_buyer_orders</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+<li><b>fk_returns_user</b> · (user_ID) → <b>tb_users</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+</ul>
+<div class="subhead">CHECK</div><ul class="fk-list">
+<li><b>chk_return_quantity</b> · <code>(`quantity` &gt; 0)</code></li>
+</ul>
+<div class="subhead">Índices</div><ul class="fk-list">
+<li><b>idx_return_item</b> · INDEX (order_item_ID)</li>
+<li><b>idx_return_order</b> · INDEX (buyer_order_ID)</li>
+<li><b>idx_return_user</b> · INDEX (user_ID)</li>
+<li><b>PRIMARY</b> · UNIQUE (ID)</li>
+</ul>
+<div class="subhead">Notas</div><ul class="notes">
+<li>order_item_ID identifica exactamente la línea devuelta.</li>
+<li>CHECK quantity &gt; 0.</li>
+<li>El detalle por artículo se guarda en tbd_return_items.</li>
+</ul>
+</article>
+<article class="table-card" id="t-tbd_return_items" data-search="tbd_return_items posventa detalle de los artículos incluidos en una devolución, con cantidad, importe y condición física. id identificador del artículo devuelto. return_id devolución a la que pertenece; fk a tb_returns. order_item_id línea de pedido devuelta; fk a tbd_order_items. quantity piezas devueltas de esa línea. unit_amount importe unitario reconocido para el reembolso. item_reason motivo específico del artículo. item_condition condición al recibirlo: unknown, new, opened o damaged. status vigencia del registro: 1 activo, 0 descartado. creation_date fecha y hora de creación. last_update fecha y hora de la última modificación.">
+<div class="table-head">
+<h3><a href="#t-tbd_return_items">tbd_return_items</a></h3>
+<div class="chips"><span class="chip"><b>1</b> filas</span><span class="chip"><b>10</b> columnas</span><span class="chip">InnoDB</span><span class="chip"><b>2</b> CHECK</span></div>
+</div>
+<div class="purpose">Detalle de los artículos incluidos en una devolución, con cantidad, importe y condición física.</div>
+<div class="meta-line"><span class="chip">PK: ID</span><span class="chip">utf8mb4_0900_ai_ci</span></div>
+<div class="table-wrap"><table class="cols-table"><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Clave</th><th>Default</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>ID</code></td><td><code>int unsigned</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">AUTO_INCREMENT</div></td><td>No</td><td><span class="badge k-pk">PK</span></td><td><code>—</code></td><td>—</td><td>Identificador del artículo devuelto.</td></tr>
+<tr><td class="num">2</td><td><code>return_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_returns.ID</code></td><td>Devolución a la que pertenece; FK a tb_returns.</td></tr>
+<tr><td class="num">3</td><td><code>order_item_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tbd_order_items.ID</code></td><td>Línea de pedido devuelta; FK a tbd_order_items.</td></tr>
+<tr><td class="num">4</td><td><code>quantity</code></td><td><code>int unsigned</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>1</code></td><td>—</td><td>Piezas devueltas de esa línea.</td></tr>
+<tr><td class="num">5</td><td><code>unit_amount</code></td><td><code>decimal(12,2)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>0.00</code></td><td>—</td><td>Importe unitario reconocido para el reembolso.</td></tr>
+<tr><td class="num">6</td><td><code>item_reason</code></td><td><code>varchar(500)</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Motivo específico del artículo.</td></tr>
+<tr><td class="num">7</td><td><code>item_condition</code></td><td><code>enum('Unknown','New','Opened','Damaged')</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>Unknown</code></td><td>—</td><td>Condición al recibirlo: Unknown, New, Opened o Damaged.</td></tr>
+<tr><td class="num">8</td><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>b'1'</code></td><td>—</td><td>Vigencia del registro: 1 activo, 0 descartado.</td></tr>
+<tr><td class="num">9</td><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de creación.</td></tr>
+<tr><td class="num">10</td><td><code>last_update</code></td><td><code>datetime</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">ON UPDATE CURRENT_TIMESTAMP</div></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Fecha y hora de la última modificación.</td></tr>
+</tbody></table></div>
+<div class="subhead">Claves foráneas</div><ul class="fk-list">
+<li><b>fk_return_items_order_item</b> · (order_item_ID) → <b>tbd_order_items</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+<li><b>fk_return_items_return</b> · (return_ID) → <b>tb_returns</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+</ul>
+<div class="subhead">CHECK</div><ul class="fk-list">
+<li><b>chk_return_items_amount</b> · <code>(`unit_amount` &gt;= 0)</code></li>
+<li><b>chk_return_items_quantity</b> · <code>(`quantity` &gt; 0)</code></li>
+</ul>
+<div class="subhead">Índices</div><ul class="fk-list">
+<li><b>idx_return_items_order_item</b> · INDEX (order_item_ID)</li>
+<li><b>idx_return_items_return</b> · INDEX (return_ID)</li>
+<li><b>PRIMARY</b> · UNIQUE (ID)</li>
+</ul>
+<div class="subhead">Notas</div><ul class="notes">
+<li>item_condition documenta el estado del artículo recibido (Unknown, New, Opened, Damaged).</li>
+<li>CHECK quantity &gt; 0 y unit_amount &gt;= 0.</li>
+</ul>
+</article>
+<article class="table-card" id="t-tb_cancellations" data-search="tb_cancellations posventa cancelaciones de pedido (totales o parciales) con motivo, estado y fechas de solicitud y resolución. id identificador de la cancelación. buyer_order_id pedido cancelado; fk a tb_buyer_orders. user_id usuario que solicita la cancelación; fk a tb_users. cancellation_reason motivo de la cancelación. cancellation_status estado: requested, approved, rejected o completed. requested_date fecha y hora de la solicitud. resolved_date fecha y hora de resolución. resolution_notes notas de la resolución. status vigencia del registro: 1 activo, 0 descartado. creation_date fecha y hora de creación. last_update fecha y hora de la última modificación.">
+<div class="table-head">
+<h3><a href="#t-tb_cancellations">tb_cancellations</a></h3>
+<div class="chips"><span class="chip"><b>2</b> filas</span><span class="chip"><b>11</b> columnas</span><span class="chip">InnoDB</span></div>
+</div>
+<div class="purpose">Cancelaciones de pedido (totales o parciales) con motivo, estado y fechas de solicitud y resolución.</div>
+<div class="meta-line"><span class="chip">PK: ID</span><span class="chip">utf8mb4_0900_ai_ci</span></div>
+<div class="table-wrap"><table class="cols-table"><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Clave</th><th>Default</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>ID</code></td><td><code>int unsigned</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">AUTO_INCREMENT</div></td><td>No</td><td><span class="badge k-pk">PK</span></td><td><code>—</code></td><td>—</td><td>Identificador de la cancelación.</td></tr>
+<tr><td class="num">2</td><td><code>buyer_order_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_buyer_orders.ID</code></td><td>Pedido cancelado; FK a tb_buyer_orders.</td></tr>
+<tr><td class="num">3</td><td><code>user_ID</code></td><td><code>int</code></td><td>No</td><td><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_users.ID</code></td><td>Usuario que solicita la cancelación; FK a tb_users.</td></tr>
+<tr><td class="num">4</td><td><code>cancellation_reason</code></td><td><code>varchar(500)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>—</code></td><td>—</td><td>Motivo de la cancelación.</td></tr>
+<tr><td class="num">5</td><td><code>cancellation_status</code></td><td><code>enum('Requested','Approved','Rejected','Completed')</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>Requested</code></td><td>—</td><td>Estado: Requested, Approved, Rejected o Completed.</td></tr>
+<tr><td class="num">6</td><td><code>requested_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de la solicitud.</td></tr>
+<tr><td class="num">7</td><td><code>resolved_date</code></td><td><code>datetime</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Fecha y hora de resolución.</td></tr>
+<tr><td class="num">8</td><td><code>resolution_notes</code></td><td><code>text</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Notas de la resolución.</td></tr>
+<tr><td class="num">9</td><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>b'1'</code></td><td>—</td><td>Vigencia del registro: 1 activo, 0 descartado.</td></tr>
+<tr><td class="num">10</td><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de creación.</td></tr>
+<tr><td class="num">11</td><td><code>last_update</code></td><td><code>datetime</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">ON UPDATE CURRENT_TIMESTAMP</div></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Fecha y hora de la última modificación.</td></tr>
+</tbody></table></div>
+<div class="subhead">Claves foráneas</div><ul class="fk-list">
+<li><b>fk_cancellations_order</b> · (buyer_order_ID) → <b>tb_buyer_orders</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+<li><b>fk_cancellations_user</b> · (user_ID) → <b>tb_users</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+</ul>
+<div class="subhead">Índices</div><ul class="fk-list">
+<li><b>idx_cancellation_order</b> · INDEX (buyer_order_ID)</li>
+<li><b>idx_cancellation_user</b> · INDEX (user_ID)</li>
+<li><b>PRIMARY</b> · UNIQUE (ID)</li>
+</ul>
+<div class="subhead">Notas</div><ul class="notes">
+<li>Puede referirse a un pedido completo o a artículos concretos mediante tbd_cancellation_items.</li>
+<li>Un reembolso puede originarse en una cancelación (tb_refunds.cancellation_ID).</li>
+</ul>
+</article>
+<article class="table-card" id="t-tbd_cancellation_items" data-search="tbd_cancellation_items posventa artículos afectados por una cancelación, con cantidad e importe a descontar del pedido. id identificador del artículo cancelado. cancellation_id cancelación a la que pertenece; fk a tb_cancellations. order_item_id línea de pedido cancelada; fk a tbd_order_items. quantity piezas canceladas. unit_amount importe unitario que se descuenta del pedido. item_reason motivo específico del artículo. status vigencia del registro: 1 activo, 0 descartado. creation_date fecha y hora de creación. last_update fecha y hora de la última modificación.">
+<div class="table-head">
+<h3><a href="#t-tbd_cancellation_items">tbd_cancellation_items</a></h3>
+<div class="chips"><span class="chip"><b>2</b> filas</span><span class="chip"><b>9</b> columnas</span><span class="chip">InnoDB</span><span class="chip"><b>2</b> CHECK</span></div>
+</div>
+<div class="purpose">Artículos afectados por una cancelación, con cantidad e importe a descontar del pedido.</div>
+<div class="meta-line"><span class="chip">PK: ID</span><span class="chip">utf8mb4_0900_ai_ci</span></div>
+<div class="table-wrap"><table class="cols-table"><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Clave</th><th>Default</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>ID</code></td><td><code>int unsigned</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">AUTO_INCREMENT</div></td><td>No</td><td><span class="badge k-pk">PK</span></td><td><code>—</code></td><td>—</td><td>Identificador del artículo cancelado.</td></tr>
+<tr><td class="num">2</td><td><code>cancellation_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_cancellations.ID</code></td><td>Cancelación a la que pertenece; FK a tb_cancellations.</td></tr>
+<tr><td class="num">3</td><td><code>order_item_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tbd_order_items.ID</code></td><td>Línea de pedido cancelada; FK a tbd_order_items.</td></tr>
+<tr><td class="num">4</td><td><code>quantity</code></td><td><code>int unsigned</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>1</code></td><td>—</td><td>Piezas canceladas.</td></tr>
+<tr><td class="num">5</td><td><code>unit_amount</code></td><td><code>decimal(12,2)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>0.00</code></td><td>—</td><td>Importe unitario que se descuenta del pedido.</td></tr>
+<tr><td class="num">6</td><td><code>item_reason</code></td><td><code>varchar(500)</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Motivo específico del artículo.</td></tr>
+<tr><td class="num">7</td><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>b'1'</code></td><td>—</td><td>Vigencia del registro: 1 activo, 0 descartado.</td></tr>
+<tr><td class="num">8</td><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de creación.</td></tr>
+<tr><td class="num">9</td><td><code>last_update</code></td><td><code>datetime</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">ON UPDATE CURRENT_TIMESTAMP</div></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Fecha y hora de la última modificación.</td></tr>
+</tbody></table></div>
+<div class="subhead">Claves foráneas</div><ul class="fk-list">
+<li><b>fk_cancellation_items_cancellation</b> · (cancellation_ID) → <b>tb_cancellations</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+<li><b>fk_cancellation_items_order_item</b> · (order_item_ID) → <b>tbd_order_items</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+</ul>
+<div class="subhead">CHECK</div><ul class="fk-list">
+<li><b>chk_cancellation_items_amount</b> · <code>(`unit_amount` &gt;= 0)</code></li>
+<li><b>chk_cancellation_items_quantity</b> · <code>(`quantity` &gt; 0)</code></li>
+</ul>
+<div class="subhead">Índices</div><ul class="fk-list">
+<li><b>idx_cancellation_items_cancellation</b> · INDEX (cancellation_ID)</li>
+<li><b>idx_cancellation_items_order_item</b> · INDEX (order_item_ID)</li>
+<li><b>PRIMARY</b> · UNIQUE (ID)</li>
+</ul>
+<div class="subhead">Notas</div><ul class="notes">
+<li>Permite cancelaciones parciales: solo se enumeran las líneas canceladas.</li>
+<li>CHECK quantity &gt; 0 y unit_amount &gt;= 0.</li>
+</ul>
+</article>
+<article class="table-card" id="t-tb_refunds" data-search="tb_refunds posventa reembolsos asociados a un pago y originados por una cancelación, una devolución o ambas. id identificador del reembolso. payment_id pago reembolsado; fk a tb_payments. cancellation_id cancelación que origina el reembolso; fk opcional. return_id devolución que origina el reembolso; fk opcional. amount importe reembolsado en mxn; mayor que cero. currency moneda iso 4217; por defecto mxn. refund_reason motivo del reembolso. refund_status estado: requested, approved, processing, completed, rejected o failed. provider_reference referencia del reembolso en la pasarela. requested_date fecha y hora de la solicitud. processed_date fecha y hora de procesamiento. resolution_notes notas de la resolución. status vigencia del registro: 1 activo, 0 descartado. creation_date fecha y hora de creación. last_update fecha y hora de la última modificación.">
+<div class="table-head">
+<h3><a href="#t-tb_refunds">tb_refunds</a></h3>
+<div class="chips"><span class="chip"><b>2</b> filas</span><span class="chip"><b>15</b> columnas</span><span class="chip">InnoDB</span><span class="chip"><b>2</b> CHECK</span></div>
+</div>
+<div class="purpose">Reembolsos asociados a un pago y originados por una cancelación, una devolución o ambas.</div>
+<div class="meta-line"><span class="chip">PK: ID</span><span class="chip">utf8mb4_0900_ai_ci</span></div>
+<div class="table-wrap"><table class="cols-table"><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Clave</th><th>Default</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>ID</code></td><td><code>int unsigned</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">AUTO_INCREMENT</div></td><td>No</td><td><span class="badge k-pk">PK</span></td><td><code>—</code></td><td>—</td><td>Identificador del reembolso.</td></tr>
+<tr><td class="num">2</td><td><code>payment_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="badge k-fk">FK</span></td><td><code>—</code></td><td><code>tb_payments.ID</code></td><td>Pago reembolsado; FK a tb_payments.</td></tr>
+<tr><td class="num">3</td><td><code>cancellation_ID</code></td><td><code>int unsigned</code></td><td>Sí</td><td><span class="badge k-fk">FK</span></td><td><code>NULL</code></td><td><code>tb_cancellations.ID</code></td><td>Cancelación que origina el reembolso; FK opcional.</td></tr>
+<tr><td class="num">4</td><td><code>return_ID</code></td><td><code>int unsigned</code></td><td>Sí</td><td><span class="badge k-fk">FK</span></td><td><code>NULL</code></td><td><code>tb_returns.ID</code></td><td>Devolución que origina el reembolso; FK opcional.</td></tr>
+<tr><td class="num">5</td><td><code>amount</code></td><td><code>decimal(12,2)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>—</code></td><td>—</td><td>Importe reembolsado en MXN; mayor que cero.</td></tr>
+<tr><td class="num">6</td><td><code>currency</code></td><td><code>char(3)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>MXN</code></td><td>—</td><td>Moneda ISO 4217; por defecto MXN.</td></tr>
+<tr><td class="num">7</td><td><code>refund_reason</code></td><td><code>varchar(500)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>—</code></td><td>—</td><td>Motivo del reembolso.</td></tr>
+<tr><td class="num">8</td><td><code>refund_status</code></td><td><code>enum('Requested','Approved','Processing','Completed','Rejected','Failed')</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>Requested</code></td><td>—</td><td>Estado: Requested, Approved, Processing, Completed, Rejected o Failed.</td></tr>
+<tr><td class="num">9</td><td><code>provider_reference</code></td><td><code>varchar(150)</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Referencia del reembolso en la pasarela.</td></tr>
+<tr><td class="num">10</td><td><code>requested_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de la solicitud.</td></tr>
+<tr><td class="num">11</td><td><code>processed_date</code></td><td><code>datetime</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Fecha y hora de procesamiento.</td></tr>
+<tr><td class="num">12</td><td><code>resolution_notes</code></td><td><code>text</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Notas de la resolución.</td></tr>
+<tr><td class="num">13</td><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>b'1'</code></td><td>—</td><td>Vigencia del registro: 1 activo, 0 descartado.</td></tr>
+<tr><td class="num">14</td><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora de creación.</td></tr>
+<tr><td class="num">15</td><td><code>last_update</code></td><td><code>datetime</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">ON UPDATE CURRENT_TIMESTAMP</div></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Fecha y hora de la última modificación.</td></tr>
+</tbody></table></div>
+<div class="subhead">Claves foráneas</div><ul class="fk-list">
+<li><b>fk_refunds_cancellation</b> · (cancellation_ID) → <b>tb_cancellations</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+<li><b>fk_refunds_payment</b> · (payment_ID) → <b>tb_payments</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+<li><b>fk_refunds_return</b> · (return_ID) → <b>tb_returns</b>(ID) · ON DELETE NO ACTION · ON UPDATE NO ACTION</li>
+</ul>
+<div class="subhead">CHECK</div><ul class="fk-list">
+<li><b>chk_refund_amount</b> · <code>(`amount` &gt; 0)</code></li>
+<li><b>chk_refund_origin</b> · <code>((`cancellation_ID` is not null) or (`return_ID` is not null))</code></li>
+</ul>
+<div class="subhead">Índices</div><ul class="fk-list">
+<li><b>idx_refund_cancellation</b> · INDEX (cancellation_ID)</li>
+<li><b>idx_refund_payment</b> · INDEX (payment_ID)</li>
+<li><b>idx_refund_return</b> · INDEX (return_ID)</li>
+<li><b>PRIMARY</b> · UNIQUE (ID)</li>
+</ul>
+<div class="subhead">Notas</div><ul class="notes">
+<li>CHECK chk_refund_origin exige que cancellation_ID o return_ID no sean nulos: todo reembolso debe tener un origen.</li>
+<li>payment_ID siempre es obligatorio: el reembolso se aplica sobre un pago concreto.</li>
+<li>provider_reference permite conciliar el reembolso con la pasarela.</li>
+</ul>
+</article>
+</section>
+<section id="d-auditoria" class="d-auditoria">
+<div class="domain-head"><div class="domain-dot"></div><h2><span class="num">11</span>Auditoría</h2></div>
+<p class="lead">Bitácora única escrita por los 72 triggers de la base.</p>
+<div class="domain-stats">1 tablas · 7 columnas · 84,146 filas · 0 FK · 0 CHECK</div>
+<article class="table-card" id="t-tb_logs" data-search="tb_logs auditoria bitácora de auditoría de toda la base. los 72 triggers (3 por tabla) escriben aquí cada insert, update y delete. id identificador del evento de auditoría. table_name nombre de la tabla modificada (texto, sin fk). table_operation tipo de operación registrada: create, read, update o delete. db_user cuenta de conexión que ejecutó la operación (por ejemplo app_web@localhost). operation_date fecha y hora del evento. operation_description detalle legible de la operación, con las llaves y valores relevantes. operation_status resultado lógico del evento: 1 correcto, 0 con error.">
+<div class="table-head">
+<h3><a href="#t-tb_logs">tb_logs</a></h3>
+<div class="chips"><span class="chip"><b>84,146</b> filas</span><span class="chip"><b>7</b> columnas</span><span class="chip">InnoDB</span></div>
+</div>
+<div class="purpose">Bitácora de auditoría de toda la base. Los 72 triggers (3 por tabla) escriben aquí cada INSERT, UPDATE y DELETE.</div>
+<div class="meta-line"><span class="chip">PK: ID</span><span class="chip">utf8mb4_0900_ai_ci</span></div>
+<div class="table-wrap"><table class="cols-table"><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Clave</th><th>Default</th><th>Referencia</th><th>Descripción</th></tr></thead><tbody>
+<tr><td class="num">1</td><td><code>ID</code></td><td><code>int</code><div style="color:var(--dim);font-size:10.5px;margin-top:2px">AUTO_INCREMENT</div></td><td>No</td><td><span class="badge k-pk">PK</span></td><td><code>—</code></td><td>—</td><td>Identificador del evento de auditoría.</td></tr>
+<tr><td class="num">2</td><td><code>table_name</code></td><td><code>varchar(80)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>—</code></td><td>—</td><td>Nombre de la tabla modificada (texto, sin FK).</td></tr>
+<tr><td class="num">3</td><td><code>table_operation</code></td><td><code>enum('Create','Read','Update','Delete')</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>NULL</code></td><td>—</td><td>Tipo de operación registrada: Create, Read, Update o Delete.</td></tr>
+<tr><td class="num">4</td><td><code>db_user</code></td><td><code>varchar(80)</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>—</code></td><td>—</td><td>Cuenta de conexión que ejecutó la operación (por ejemplo app_web@localhost).</td></tr>
+<tr><td class="num">5</td><td><code>operation_date</code></td><td><code>datetime</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>CURRENT_TIMESTAMP</code></td><td>—</td><td>Fecha y hora del evento.</td></tr>
+<tr><td class="num">6</td><td><code>operation_description</code></td><td><code>text</code></td><td>No</td><td><span style="color:var(--dim)">—</span></td><td><code>—</code></td><td>—</td><td>Detalle legible de la operación, con las llaves y valores relevantes.</td></tr>
+<tr><td class="num">7</td><td><code>operation_status</code></td><td><code>bit(1)</code></td><td>Sí</td><td><span style="color:var(--dim)">—</span></td><td><code>b'1'</code></td><td>—</td><td>Resultado lógico del evento: 1 correcto, 0 con error.</td></tr>
+</tbody></table></div>
+<div class="subhead">Índices</div><ul class="fk-list">
+<li><b>PRIMARY</b> · UNIQUE (ID)</li>
+</ul>
+<div class="subhead">Notas</div><ul class="notes">
+<li>No tiene claves foráneas: registra el nombre de la tabla como texto.</li>
+<li>table_name guarda la tabla afectada y db_user la cuenta de conexión que ejecutó la operación.</li>
+<li>Es la fuente de las 23 vistas vw_trazabilidad_* y de las 6 vistas de trazabilidad de la Práctica 04.</li>
+<li>Con 84,146 filas es la tabla más grande del respaldo.</li>
+</ul>
+</article>
+</section>
+<section id="vistas"><h2><span class="num">12</span>Vistas del esquema</h2>
+<p class="lead">El respaldo contiene 38 vistas: 9 de apoyo de la Práctica 04, 6 de trazabilidad de la práctica, 22 de trazabilidad heredadas y 1 de reporte recursivo.</p>
+<h3>Vistas de la Práctica 04</h3>
+<table><thead><tr><th>Vista</th><th class="num">Columnas</th><th>Tablas fuente</th><th>Propósito</th></tr></thead><tbody>
+<tr><td><code>practica04_caso_1</code></td><td class="num">27</td><td>tb_carts, tb_products, tb_user_addresses, tbd_address_components, tbd_carts_items, tbd_produtcs_users_providers, tbd_user_payment_methods</td><td>Caso 1 resuelto en 27 columnas: Compra exitosa sin modificaciones: usuario nuevo, 5 productos, tarjeta de débito y entrega en casa.</td></tr>
+<tr><td><code>practica04_caso_2</code></td><td class="num">27</td><td>tb_carts, tb_products, tb_user_addresses, tbd_address_components, tbd_carts_items, tbd_produtcs_users_providers, tbd_user_payment_methods</td><td>Caso 2 resuelto en 27 columnas: Compra con detalles en el último pago, reclamación por producto dañado y reenvío.</td></tr>
+<tr><td><code>practica04_caso_3</code></td><td class="num">27</td><td>tb_carts, tb_products, tb_user_addresses, tbd_address_components, tbd_carts_items, tbd_produtcs_users_providers, tbd_user_payment_methods</td><td>Caso 3 resuelto en 27 columnas: Compra exitosa con cancelación parcial, ajuste de la orden y reembolso parcial.</td></tr>
+<tr><td><code>practica04_caso_4</code></td><td class="num">27</td><td>tb_carts, tb_products, tb_user_addresses, tbd_address_components, tbd_carts_items, tbd_produtcs_users_providers, tbd_user_payment_methods</td><td>Caso 4 resuelto en 27 columnas: Compra exitosa del mismo proveedor con entrega en el punto de recolección.</td></tr>
+<tr><td><code>practica04_caso_5</code></td><td class="num">27</td><td>tb_carts, tb_products, tb_user_addresses, tbd_address_components, tbd_carts_items, tbd_produtcs_users_providers, tbd_user_payment_methods</td><td>Caso 5 resuelto en 27 columnas: Compra fallida por falta de inventario, cancelación y reasignación del cupón.</td></tr>
+<tr><td><code>practica04_casos</code></td><td class="num">16</td><td>—</td><td>Índice de los 5 casos: descripción y todos los IDs generados (carrito, pedido, pago, envío, cancelación, devolución, reembolso, transacción).</td></tr>
+<tr><td><code>practica04_contexto</code></td><td class="num">22</td><td>tb_payment_transactions, tb_payments, tb_people, tb_products, tb_shipments, tb_user_addresses, tb_users, tbc_payment_methods, tbd_address_components, tbd_order_items, tbd_produtcs_users_providers, tbd_user_payment_methods</td><td>Contexto de negocio por caso: credenciales, persona, tipo de usuario (Cliente/Proveedor), producto, pago, envío y dirección. 22 columnas fuera del contrato de 27.</td></tr>
+<tr><td><code>practica04_ids</code></td><td class="num">16</td><td>tb_cancellations, tb_carts, tb_payment_transactions, tb_payments, tb_refunds, tb_returns, tb_shipments, tb_user_addresses, tb_users, tbd_order_items, tbd_user_payment_methods</td><td>Resolver de IDs por caso: carrito, pedido, pago, línea de pedido, envío, dirección, cancelación, devolución, reembolso, transacción y método guardado.</td></tr>
+<tr><td><code>practica04_pasos</code></td><td class="num">7</td><td>tb_buyer_orders, tb_cancellations, tb_carts, tb_payment_transactions, tb_payments, tb_products, tb_refunds, tb_returns, tb_shipments, tb_user_addresses, tbd_cancellation_items, tbd_carts_items, tbd_return_items, tbd_user_payment_methods</td><td>Guion paso a paso de los 5 casos: caso, orden, operación, detalle, resultado, fecha y consulta SQL.</td></tr>
+<tr><td><code>vw_practica04_caso_1</code></td><td class="num">8</td><td>tb_buyer_orders, tb_cancellations, tb_carts, tb_logs, tb_payment_transactions, tb_payments, tb_people, tb_products, tb_refunds, tb_returns, tb_shipments, tb_user_addresses, tb_users, tbd_address_components, tbd_cancellation_items, tbd_carts_items, tbd_order_items, tbd_produtcs_users_providers, tbd_return_items, tbd_user_payment_methods</td><td>Trazabilidad del caso 1 en 8 columnas exactas, leída de tb_logs.</td></tr>
+<tr><td><code>vw_practica04_caso_2</code></td><td class="num">8</td><td>tb_buyer_orders, tb_cancellations, tb_carts, tb_logs, tb_payment_transactions, tb_payments, tb_people, tb_products, tb_refunds, tb_returns, tb_shipments, tb_user_addresses, tb_users, tbd_address_components, tbd_cancellation_items, tbd_carts_items, tbd_order_items, tbd_produtcs_users_providers, tbd_return_items, tbd_user_payment_methods</td><td>Trazabilidad del caso 2 en 8 columnas exactas, leída de tb_logs.</td></tr>
+<tr><td><code>vw_practica04_caso_3</code></td><td class="num">8</td><td>tb_buyer_orders, tb_cancellations, tb_carts, tb_logs, tb_payment_transactions, tb_payments, tb_people, tb_products, tb_refunds, tb_returns, tb_shipments, tb_user_addresses, tb_users, tbd_address_components, tbd_cancellation_items, tbd_carts_items, tbd_order_items, tbd_produtcs_users_providers, tbd_return_items, tbd_user_payment_methods</td><td>Trazabilidad del caso 3 en 8 columnas exactas, leída de tb_logs.</td></tr>
+<tr><td><code>vw_practica04_caso_4</code></td><td class="num">8</td><td>tb_buyer_orders, tb_cancellations, tb_carts, tb_logs, tb_payment_transactions, tb_payments, tb_people, tb_products, tb_refunds, tb_returns, tb_shipments, tb_user_addresses, tb_users, tbd_address_components, tbd_cancellation_items, tbd_carts_items, tbd_order_items, tbd_produtcs_users_providers, tbd_return_items, tbd_user_payment_methods</td><td>Trazabilidad del caso 4 en 8 columnas exactas, leída de tb_logs.</td></tr>
+<tr><td><code>vw_practica04_caso_5</code></td><td class="num">8</td><td>tb_buyer_orders, tb_cancellations, tb_carts, tb_logs, tb_payment_transactions, tb_payments, tb_people, tb_products, tb_refunds, tb_returns, tb_shipments, tb_user_addresses, tb_users, tbd_address_components, tbd_cancellation_items, tbd_carts_items, tbd_order_items, tbd_produtcs_users_providers, tbd_return_items, tbd_user_payment_methods</td><td>Trazabilidad del caso 5 en 8 columnas exactas, leída de tb_logs.</td></tr>
+<tr><td><code>vw_practica04_trazabilidad_general</code></td><td class="num">8</td><td>—</td><td>UNION de las 5 trazas de caso; 8 columnas y una fila por evento registrado en tb_logs.</td></tr>
+</tbody></table>
+<h3>Vistas de trazabilidad (heredadas)</h3>
+<table><thead><tr><th>Vista</th><th class="num">Columnas</th><th>Tablas fuente</th><th>Propósito</th></tr></thead><tbody>
+<tr><td><code>vw_trazabilidad_address_components</code></td><td class="num">14</td><td>tb_logs, tbd_address_components</td><td>Trazabilidad de address_components: une la fila vigente con sus eventos de tb_logs (log_id, operación, usuario, descripción, fecha y estado).</td></tr>
+<tr><td><code>vw_trazabilidad_buyer_orders</code></td><td class="num">15</td><td>tb_buyer_orders, tb_logs, tb_users</td><td>Trazabilidad de buyer_orders: une la fila vigente con sus eventos de tb_logs (log_id, operación, usuario, descripción, fecha y estado).</td></tr>
+<tr><td><code>vw_trazabilidad_cancellation_items</code> <span class="badge k-pk" title="Vista marcador">⚠</span></td><td class="num">7</td><td>—</td><td>Vista marcador (placeholder): devuelve una sola fila sintética de literales 1 y no consulta la tabla real. Deuda técnica heredada.</td></tr>
+<tr><td><code>vw_trazabilidad_cancellations</code> <span class="badge k-pk" title="Vista marcador">⚠</span></td><td class="num">7</td><td>—</td><td>Vista marcador (placeholder): devuelve una sola fila sintética de literales 1 y no consulta la tabla real. Deuda técnica heredada.</td></tr>
+<tr><td><code>vw_trazabilidad_carts</code></td><td class="num">12</td><td>tb_carts, tb_logs, tb_users</td><td>Trazabilidad de carts: une la fila vigente con sus eventos de tb_logs (log_id, operación, usuario, descripción, fecha y estado).</td></tr>
+<tr><td><code>vw_trazabilidad_carts_items</code></td><td class="num">14</td><td>tb_carts, tb_logs, tb_products, tb_users, tbd_carts_items, tbd_produtcs_users_providers</td><td>Trazabilidad de carts_items: une la fila vigente con sus eventos de tb_logs (log_id, operación, usuario, descripción, fecha y estado).</td></tr>
+<tr><td><code>vw_trazabilidad_categories</code></td><td class="num">13</td><td>tb_logs, tbc_categories</td><td>Trazabilidad de categories: une la fila vigente con sus eventos de tb_logs (log_id, operación, usuario, descripción, fecha y estado).</td></tr>
+<tr><td><code>vw_trazabilidad_order_items</code></td><td class="num">18</td><td>tb_buyer_orders, tb_logs, tb_products, tb_users, tbd_order_items</td><td>Trazabilidad de order_items: une la fila vigente con sus eventos de tb_logs (log_id, operación, usuario, descripción, fecha y estado).</td></tr>
+<tr><td><code>vw_trazabilidad_payment_methods</code></td><td class="num">11</td><td>tb_logs, tbc_payment_methods</td><td>Trazabilidad de payment_methods: une la fila vigente con sus eventos de tb_logs (log_id, operación, usuario, descripción, fecha y estado).</td></tr>
+<tr><td><code>vw_trazabilidad_people</code></td><td class="num">18</td><td>tb_logs, tb_people</td><td>Trazabilidad de people: une la fila vigente con sus eventos de tb_logs (log_id, operación, usuario, descripción, fecha y estado).</td></tr>
+<tr><td><code>vw_trazabilidad_productos</code></td><td class="num">13</td><td>tb_logs, tb_products</td><td>Trazabilidad de productos: une la fila vigente con sus eventos de tb_logs (log_id, operación, usuario, descripción, fecha y estado).</td></tr>
+<tr><td><code>vw_trazabilidad_products_categories</code></td><td class="num">12</td><td>tb_logs, tb_products, tbc_categories, tbd_products_categories</td><td>Trazabilidad de products_categories: une la fila vigente con sus eventos de tb_logs (log_id, operación, usuario, descripción, fecha y estado).</td></tr>
+<tr><td><code>vw_trazabilidad_products_users_providers</code></td><td class="num">15</td><td>tb_logs, tb_products, tb_users, tbd_produtcs_users_providers</td><td>Trazabilidad de products_users_providers: une la fila vigente con sus eventos de tb_logs (log_id, operación, usuario, descripción, fecha y estado).</td></tr>
+<tr><td><code>vw_trazabilidad_refunds</code> <span class="badge k-pk" title="Vista marcador">⚠</span></td><td class="num">7</td><td>—</td><td>Vista marcador (placeholder): devuelve una sola fila sintética de literales 1 y no consulta la tabla real. Deuda técnica heredada.</td></tr>
+<tr><td><code>vw_trazabilidad_returns</code> <span class="badge k-pk" title="Vista marcador">⚠</span></td><td class="num">7</td><td>—</td><td>Vista marcador (placeholder): devuelve una sola fila sintética de literales 1 y no consulta la tabla real. Deuda técnica heredada.</td></tr>
+<tr><td><code>vw_trazabilidad_shipments</code> <span class="badge k-pk" title="Vista marcador">⚠</span></td><td class="num">7</td><td>—</td><td>Vista marcador (placeholder): devuelve una sola fila sintética de literales 1 y no consulta la tabla real. Deuda técnica heredada.</td></tr>
+<tr><td><code>vw_trazabilidad_tb_payment_transactions</code> <span class="badge k-pk" title="Vista marcador">⚠</span></td><td class="num">7</td><td>—</td><td>Vista marcador (placeholder): devuelve una sola fila sintética de literales 1 y no consulta la tabla real. Deuda técnica heredada.</td></tr>
+<tr><td><code>vw_trazabilidad_tb_payments</code> <span class="badge k-pk" title="Vista marcador">⚠</span></td><td class="num">7</td><td>—</td><td>Vista marcador (placeholder): devuelve una sola fila sintética de literales 1 y no consulta la tabla real. Deuda técnica heredada.</td></tr>
+<tr><td><code>vw_trazabilidad_user_addresses</code></td><td class="num">18</td><td>tb_logs, tb_user_addresses</td><td>Trazabilidad de user_addresses: une la fila vigente con sus eventos de tb_logs (log_id, operación, usuario, descripción, fecha y estado).</td></tr>
+<tr><td><code>vw_trazabilidad_user_payment_methods</code></td><td class="num">20</td><td>tb_logs, tb_users, tbc_payment_methods, tbd_user_payment_methods</td><td>Trazabilidad de user_payment_methods: une la fila vigente con sus eventos de tb_logs (log_id, operación, usuario, descripción, fecha y estado).</td></tr>
+<tr><td><code>vw_trazabilidad_users</code></td><td class="num">13</td><td>tb_logs, tb_users</td><td>Trazabilidad de users: une la fila vigente con sus eventos de tb_logs (log_id, operación, usuario, descripción, fecha y estado).</td></tr>
+<tr><td><code>vw_trazabilidad_users_wishlist_products</code></td><td class="num">13</td><td>tb_logs, tb_products, tb_users, tbd_users_wishlist_products</td><td>Trazabilidad de users_wishlist_products: une la fila vigente con sus eventos de tb_logs (log_id, operación, usuario, descripción, fecha y estado).</td></tr>
+</tbody></table>
+<h3>Otras vistas</h3>
+<table><thead><tr><th>Vista</th><th class="num">Columnas</th><th>Tablas fuente</th><th>Propósito</th></tr></thead><tbody>
+<tr><td><code>vw_total_products_by_category</code></td><td class="num">6</td><td>tb_products, tbc_categories, tbd_products_categories</td><td>Recorrido recursivo de la jerarquía de categorías con el total de productos por categoría y sus subcategorías (6 columnas).</td></tr>
+</tbody></table>
+<div class="warn"><span class="ico">⚠</span><div><b>Siete vistas marcador.</b> <code>vw_trazabilidad_cancellation_items</code>, <code>vw_trazabilidad_cancellations</code>, <code>vw_trazabilidad_refunds</code>, <code>vw_trazabilidad_returns</code>, <code>vw_trazabilidad_shipments</code>, <code>vw_trazabilidad_tb_payment_transactions</code> y <code>vw_trazabilidad_tb_payments</code> devuelven una sola fila de literales <code>1</code>; no consultan la tabla que nombran.</div></div>
+<h3>Contrato de 27 columnas de la Práctica 04</h3>
+<p>Las vistas <code>practica04_caso_1</code> a <code>practica04_caso_5</code> exponen exactamente estas columnas, en este orden:</p>
+<div class="table-wrap" style="padding:0"><table><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th></tr></thead><tbody><tr><td class="num">1</td><td><code>caso</code></td><td><code>bigint</code></td></tr><tr><td class="num">2</td><td><code>usuario_registro</code></td><td><code>varchar(50)</code></td></tr><tr><td class="num">3</td><td><code>nombre_usuario</code></td><td><code>varchar(301)</code></td></tr><tr><td class="num">4</td><td><code>email</code></td><td><code>varchar(100)</code></td></tr><tr><td class="num">5</td><td><code>contrasena</code></td><td><code>varchar(255)</code></td></tr><tr><td class="num">6</td><td><code>rol</code></td><td><code>varchar(19)</code></td></tr><tr><td class="num">7</td><td><code>fecha_registro</code></td><td><code>datetime</code></td></tr><tr><td class="num">8</td><td><code>id_producto</code></td><td><code>int unsigned</code></td></tr><tr><td class="num">9</td><td><code>nombre_producto</code></td><td><code>varchar(250)</code></td></tr><tr><td class="num">10</td><td><code>cantidad</code></td><td><code>int unsigned</code></td></tr><tr><td class="num">11</td><td><code>precio_unitario</code></td><td><code>decimal(12,2)</code></td></tr><tr><td class="num">12</td><td><code>subtotal</code></td><td><code>decimal(12,2)</code></td></tr><tr><td class="num">13</td><td><code>metodo_pago</code></td><td><code>varchar(30)</code></td></tr><tr><td class="num">14</td><td><code>banco</code></td><td><code>varchar(50)</code></td></tr><tr><td class="num">15</td><td><code>numero_tarjeta</code></td><td><code>varchar(19)</code></td></tr><tr><td class="num">16</td><td><code>titular</code></td><td><code>varchar(301)</code></td></tr><tr><td class="num">17</td><td><code>fecha_pago</code></td><td><code>datetime</code></td></tr><tr><td class="num">18</td><td><code>id_transaccion</code></td><td><code>int unsigned</code></td></tr><tr><td class="num">19</td><td><code>estado_transaccion</code></td><td><code>enum('Created','Authorized','Captured','Failed','Refunded','PartiallyRefunded')</code></td></tr><tr><td class="num">20</td><td><code>id_envio</code></td><td><code>int unsigned</code></td></tr><tr><td class="num">21</td><td><code>estado_envio</code></td><td><code>enum('Pending','Preparing','Shipped','InTransit','Delivered','Failed','Returned')</code></td></tr><tr><td class="num">22</td><td><code>direccion</code></td><td><code>mediumtext</code></td></tr><tr><td class="num">23</td><td><code>operacion</code></td><td><code>varchar(6)</code></td></tr><tr><td class="num">24</td><td><code>detalle_operacion</code></td><td><code>varchar(101)</code></td></tr><tr><td class="num">25</td><td><code>resultado</code></td><td><code>varchar(41)</code></td></tr><tr><td class="num">26</td><td><code>fecha_operacion</code></td><td><code>varchar(19)</code></td></tr><tr><td class="num">27</td><td><code>consulta</code></td><td><code>varchar(211)</code></td></tr></tbody></table></div>
+<h3>Contrato de 8 columnas de trazabilidad</h3>
+<p>Las vistas <code>vw_practica04_caso_1</code> a <code>vw_practica04_caso_5</code> y <code>vw_practica04_trazabilidad_general</code> exponen exactamente estas columnas:</p>
+<div class="table-wrap" style="padding:0"><table><thead><tr><th class="num">#</th><th>Columna</th><th>Tipo</th></tr></thead><tbody><tr><td class="num">1</td><td><code>usuario_ejecutor</code></td><td><code>varchar(50)</code></td></tr><tr><td class="num">2</td><td><code>conexion_bd</code></td><td><code>varchar(80)</code></td></tr><tr><td class="num">3</td><td><code>rol</code></td><td><code>varchar(19)</code></td></tr><tr><td class="num">4</td><td><code>fecha_evento</code></td><td><code>datetime</code></td></tr><tr><td class="num">5</td><td><code>tabla_modificada</code></td><td><code>varchar(80)</code></td></tr><tr><td class="num">6</td><td><code>operacion</code></td><td><code>enum('Create','Read','Update','Delete')</code></td></tr><tr><td class="num">7</td><td><code>detalle_evento</code></td><td><code>text</code></td></tr><tr><td class="num">8</td><td><code>Registro</code></td><td><code>varchar(42)</code></td></tr></tbody></table></div>
+</section>
+<section id="triggers"><h2><span class="num">13</span>Triggers de auditoría</h2>
+<p class="lead">72 triggers AFTER, tres por cada una de las 24 tablas de negocio. Todos escriben en <code>tb_logs</code> y registran el nombre de su propia tabla en <code>table_name</code>.</p>
+<table><thead><tr><th>Tabla auditada</th><th>AFTER INSERT</th><th>AFTER UPDATE</th><th>AFTER DELETE</th></tr></thead><tbody>
+<tr><td><code>tb_buyer_orders</code></td><td><code>trg_buyer_orders_after_insert</code></td><td><code>trg_buyer_orders_after_update</code></td><td><code>trg_buyer_orders_after_delete</code></td></tr>
+<tr><td><code>tb_cancellations</code></td><td><code>trg_cancellations_after_insert</code></td><td><code>trg_cancellations_after_update</code></td><td><code>trg_cancellations_after_delete</code></td></tr>
+<tr><td><code>tb_carts</code></td><td><code>trg_carts_after_insert</code></td><td><code>trg_carts_after_update</code></td><td><code>trg_carts_after_delete</code></td></tr>
+<tr><td><code>tb_payment_methods</code></td><td><code>trg_payment_methods_ai</code></td><td><code>trg_payment_methods_au</code></td><td><code>trg_payment_methods_ad</code></td></tr>
+<tr><td><code>tb_payment_transactions</code></td><td><code>trg_payment_transactions_ai</code></td><td><code>trg_payment_transactions_au</code></td><td><code>trg_payment_transactions_ad</code></td></tr>
+<tr><td><code>tb_payments</code></td><td><code>trg_payments_ai</code></td><td><code>trg_payments_au</code></td><td><code>trg_payments_ad</code></td></tr>
+<tr><td><code>tb_people</code></td><td><code>trg_people_after_insert</code></td><td><code>trg_people_after_update</code></td><td><code>trg_people_after_delete</code></td></tr>
+<tr><td><code>tb_products</code></td><td><code>trg_products_after_insert</code></td><td><code>trg_products_after_update</code></td><td><code>trg_products_after_delete</code></td></tr>
+<tr><td><code>tb_refunds</code></td><td><code>trg_refunds_after_insert</code></td><td><code>trg_refunds_after_update</code></td><td><code>trg_refunds_after_delete</code></td></tr>
+<tr><td><code>tb_returns</code></td><td><code>trg_returns_after_insert</code></td><td><code>trg_returns_after_update</code></td><td><code>trg_returns_after_delete</code></td></tr>
+<tr><td><code>tb_shipments</code></td><td><code>trg_shipments_after_insert</code></td><td><code>trg_shipments_after_update</code></td><td><code>trg_shipments_after_delete</code></td></tr>
+<tr><td><code>tb_user_addresses</code></td><td><code>trg_addresses_after_insert</code></td><td><code>trg_addresses_after_update</code></td><td><code>trg_addresses_after_delete</code></td></tr>
+<tr><td><code>tb_users</code></td><td><code>tgr_users_after_insert</code></td><td><code>tgr_users_after_update</code></td><td><code>tgr_users_after_delete</code></td></tr>
+<tr><td><code>tbc_categories</code></td><td><code>trg_categories_after_insert</code></td><td><code>trg_categories_after_update</code></td><td><code>trg_categories_after_delete</code></td></tr>
+<tr><td><code>tbc_payment_methods</code></td><td><code>trg_payment_methods_after_insert</code></td><td><code>trg_payment_methods_after_update</code></td><td><code>trg_payment_methods_after_delete</code></td></tr>
+<tr><td><code>tbd_address_components</code></td><td><code>trg_address_components_after_insert</code></td><td><code>trg_address_components_after_update</code></td><td><code>trg_address_components_after_delete</code></td></tr>
+<tr><td><code>tbd_cancellation_items</code></td><td><code>trg_cancellation_items_ai</code></td><td><code>trg_cancellation_items_au</code></td><td><code>trg_cancellation_items_ad</code></td></tr>
+<tr><td><code>tbd_carts_items</code></td><td><code>trg_carts_items_after_insert</code></td><td><code>trg_carts_items_after_update</code></td><td><code>trg_carts_items_after_delete</code></td></tr>
+<tr><td><code>tbd_order_items</code></td><td><code>trg_order_items_after_insert</code></td><td><code>trg_order_items_after_update</code></td><td><code>trg_order_items_after_delete</code></td></tr>
+<tr><td><code>tbd_products_categories</code></td><td><code>trg_products_categories_after_insert</code></td><td><code>trg_products_categories_after_update</code></td><td><code>trg_products_categories_after_delete</code></td></tr>
+<tr><td><code>tbd_produtcs_users_providers</code></td><td><code>trg_products_users_providers_after_insert</code></td><td><code>trg_products_users_providers_after_update</code></td><td><code>trg_products_users_providers_after_delete</code></td></tr>
+<tr><td><code>tbd_return_items</code></td><td><code>trg_return_items_ai</code></td><td><code>trg_return_items_au</code></td><td><code>trg_return_items_ad</code></td></tr>
+<tr><td><code>tbd_user_payment_methods</code></td><td><code>trg_user_payment_methods_after_insert</code></td><td><code>trg_user_payment_methods_after_update</code></td><td><code>trg_user_payment_methods_after_delete</code></td></tr>
+<tr><td><code>tbd_users_wishlist_products</code></td><td><code>trg_users_wishlist_products_after_insert</code></td><td><code>trg_users_wishlist_products_after_update</code></td><td><code>trg_users_wishlist_products_after_delete</code></td></tr>
+</tbody></table>
+<div class="note-box">Convención: <code>trg_&lt;tabla&gt;_after_&lt;evento&gt;</code>. <code>tb_logs</code> queda fuera para evitar recursión.</div>
+</section>
+<section id="checks"><h2><span class="num">14</span>Restricciones CHECK</h2>
+<table><thead><tr><th>Tabla</th><th>Dominio</th><th>Nombre</th><th>Expresión</th></tr></thead><tbody>
+<tr><td><code>tb_buyer_orders</code></td><td>Pedidos</td><td><code>tb_buyer_orders_chk_1</code></td><td><code>(`subtotal` &gt;= 0)</code></td></tr>
+<tr><td><code>tb_buyer_orders</code></td><td>Pedidos</td><td><code>tb_buyer_orders_chk_2</code></td><td><code>(`shipping_cost` &gt;= 0)</code></td></tr>
+<tr><td><code>tb_payment_methods</code></td><td>Pagos y métodos</td><td><code>chk_payment_methods_amount</code></td><td><code>(`amount` &gt; 0)</code></td></tr>
+<tr><td><code>tb_payment_transactions</code></td><td>Pagos y métodos</td><td><code>chk_transaction_amount</code></td><td><code>(`amount` &gt;= 0)</code></td></tr>
+<tr><td><code>tb_payments</code></td><td>Pagos y métodos</td><td><code>chk_payment_amount</code></td><td><code>(`amount` &gt; 0)</code></td></tr>
+<tr><td><code>tb_refunds</code></td><td>Posventa</td><td><code>chk_refund_amount</code></td><td><code>(`amount` &gt; 0)</code></td></tr>
+<tr><td><code>tb_refunds</code></td><td>Posventa</td><td><code>chk_refund_origin</code></td><td><code>((`cancellation_ID` is not null) or (`return_ID` is not null))</code></td></tr>
+<tr><td><code>tb_returns</code></td><td>Posventa</td><td><code>chk_return_quantity</code></td><td><code>(`quantity` &gt; 0)</code></td></tr>
+<tr><td><code>tb_shipments</code></td><td>Direcciones y envíos</td><td><code>chk_shipment_cost</code></td><td><code>(`shipping_cost` &gt;= 0)</code></td></tr>
+<tr><td><code>tb_user_addresses</code></td><td>Direcciones y envíos</td><td><code>chk_coordinates</code></td><td><code>(((`latitude` is null) and (`longitude` is null)) or ((`latitude` is not null) and (`longitude` is not null)))</code></td></tr>
+<tr><td><code>tb_user_addresses</code></td><td>Direcciones y envíos</td><td><code>chk_latitude</code></td><td><code>(`latitude` between -(90) and 90)</code></td></tr>
+<tr><td><code>tb_user_addresses</code></td><td>Direcciones y envíos</td><td><code>chk_longitude</code></td><td><code>(`longitude` between -(180) and 180)</code></td></tr>
+<tr><td><code>tbd_cancellation_items</code></td><td>Posventa</td><td><code>chk_cancellation_items_amount</code></td><td><code>(`unit_amount` &gt;= 0)</code></td></tr>
+<tr><td><code>tbd_cancellation_items</code></td><td>Posventa</td><td><code>chk_cancellation_items_quantity</code></td><td><code>(`quantity` &gt; 0)</code></td></tr>
+<tr><td><code>tbd_carts_items</code></td><td>Carrito</td><td><code>chk_cart_quantity</code></td><td><code>(`quantity` &gt; 0)</code></td></tr>
+<tr><td><code>tbd_order_items</code></td><td>Pedidos</td><td><code>chk_order_items_quantity</code></td><td><code>(`quantity` &gt; 0)</code></td></tr>
+<tr><td><code>tbd_order_items</code></td><td>Pedidos</td><td><code>chk_order_items_unit_price</code></td><td><code>(`unit_price` &gt;= 0)</code></td></tr>
+<tr><td><code>tbd_return_items</code></td><td>Posventa</td><td><code>chk_return_items_amount</code></td><td><code>(`unit_amount` &gt;= 0)</code></td></tr>
+<tr><td><code>tbd_return_items</code></td><td>Posventa</td><td><code>chk_return_items_quantity</code></td><td><code>(`quantity` &gt; 0)</code></td></tr>
+</tbody></table>
+</section>
+<section id="practica"><h2><span class="num">15</span>Práctica 04: casos y roles por etapa</h2>
+<div class="split">
+<div class="mini"><b>Caso 1</b><span>Compra exitosa sin modificaciones: usuario nuevo, 5 productos, tarjeta de débito y entrega en casa.</span></div>
+<div class="mini"><b>Caso 2</b><span>Compra con detalles en el último pago, reclamación por producto dañado y reenvío.</span></div>
+<div class="mini"><b>Caso 3</b><span>Compra exitosa con cancelación parcial, ajuste de la orden y reembolso parcial.</span></div>
+<div class="mini"><b>Caso 4</b><span>Compra exitosa del mismo proveedor con entrega en el punto de recolección.</span></div>
+<div class="mini"><b>Caso 5</b><span>Compra fallida por falta de inventario, cancelación y reasignación del cupón.</span></div>
+</div>
+<p>La columna <code>rol</code> de las vistas de resultado no es una columna de <code>tb_users</code>: se deriva del rol de MySQL activo en cada etapa del proceso.</p>
+<table><thead><tr><th>Etapa del proceso</th><th>Rol proyectado</th><th>Tablas de ejemplo</th></tr></thead><tbody>
+<tr><td>Registro de usuario</td><td><code>user_not_registered</code></td><td><code>tb_users</code>, <code>tb_people</code></td></tr>
+<tr><td>Carrito, direcciones y métodos de pago</td><td><code>common</code></td><td><code>tb_carts</code>, <code>tbd_carts_items</code>, <code>tb_user_addresses</code>, <code>tbd_user_payment_methods</code></td></tr>
+<tr><td>Pedido, pagos, envíos, devoluciones, reembolsos y cancelaciones</td><td><code>buyer</code></td><td><code>tb_buyer_orders</code>, <code>tb_payments</code>, <code>tb_shipments</code>, <code>tb_returns</code>, <code>tb_refunds</code>, <code>tb_cancellations</code></td></tr>
+<tr><td>Productos y proveedores</td><td><code>seller</code></td><td><code>tb_products</code>, <code>tbd_produtcs_users_providers</code></td></tr>
+</tbody></table>
+<div class="note-box">Las vistas de resultado se consultan con <code>SELECT * FROM db_test_7b.practica04_caso_N LIMIT 0, 1000;</code> y las de trazabilidad con <code>SELECT * FROM db_test_7b.vw_practica04_caso_N;</code>.</div>
+</section>
+<section id="verificacion"><h2><span class="num">16</span>Verificación de cobertura</h2>
+<div class="grid2">
+<div class="mini"><b>Tablas documentadas</b><span>25 / 25</span></div>
+<div class="mini"><b>Columnas documentadas</b><span>227 / 227</span></div>
+<div class="mini"><b>Descripciones de columna</b><span>227 / 227</span></div>
+<div class="mini"><b>FK documentadas</b><span>38 / 38 (40 columnas)</span></div>
+<div class="mini"><b>CHECK documentados</b><span>19 / 19</span></div>
+<div class="mini"><b>Triggers documentados</b><span>72 / 72</span></div>
+<div class="mini"><b>Vistas documentadas</b><span>38 / 38</span></div>
+<div class="mini"><b>Filas contadas</b><span>114,570</span></div>
+</div>
+<p><b>Método.</b> Se copió el respaldo, se renombró la base a <code>db_p04_ref</code>, se restauró en el servidor local y se consultó <code>information_schema</code> (<code>TABLES</code>, <code>COLUMNS</code>, <code>STATISTICS</code>, <code>KEY_COLUMN_USAGE</code>, <code>REFERENTIAL_CONSTRAINTS</code>, <code>CHECK_CONSTRAINTS</code>, <code>TRIGGERS</code>, <code>VIEWS</code>). <code>db_test_7b</code> no se modificó.</p>
+</section>
+<footer>Diccionario de datos generado para la Práctica 04 · <code>db_test_7b</code> · 25 tablas, 227 columnas, 38 FK, 19 CHECK, 72 triggers y 38 vistas. Modelo ER complementario en <code>Modelo_ER_Practica04.html</code>.</footer>
+</main>
+</div>
+<button class="theme-btn" id="theme" type="button" aria-label="Cambiar tema">◐ Tema</button>
+<script>
+const root=document.documentElement;const btn=document.getElementById('theme');const saved=localStorage.getItem('p04-theme');if(saved)root.dataset.theme=saved;btn.addEventListener('click',()=>{const next=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=next;localStorage.setItem('p04-theme',next);});const input=document.getElementById('search');const cards=[...document.querySelectorAll('.table-card')];const sections=[...document.querySelectorAll('main section')];input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();cards.forEach(c=>{c.classList.toggle('hidden',q? !c.dataset.search.includes(q):false)});sections.forEach(s=>{const own=s.querySelectorAll('.table-card');if(own.length){const any=[...own].some(c=>!c.classList.contains('hidden'));s.classList.toggle('hidden',!any)}});});
+</script>
+</body>
+</html>
