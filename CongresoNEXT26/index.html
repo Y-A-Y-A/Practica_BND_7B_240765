@@ -248,15 +248,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   color:#38618c;font-size:10px;font-weight:750;text-align:center;padding:6px;
 }
 
-.refl{padding:0 24px 19px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.reflcell{border-radius:11px;padding:14px 15px;min-width:0;background:#f6f9fc;border:1px solid #e5edf5}
+.refl{padding:0 24px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.reflcell{border-radius:11px;padding:18px 18px;min-width:0;min-height:140px;background:#f6f9fc;border:1px solid #e5edf5}
 .reflcell:nth-child(1){background:#f2f6fb;border-color:#dce6f2}
 .reflcell:nth-child(2){background:#eef7fe;border-color:#d4eafc}
 .reflcell:nth-child(3){background:#f4f8fb;border-color:#dfe9f3}
-.refltag{text-transform:uppercase;letter-spacing:.085em;font-size:9px;font-weight:900;color:var(--navy);margin-bottom:8px}
+.refltag{text-transform:uppercase;letter-spacing:.085em;font-size:9.5px;font-weight:900;color:var(--navy);margin-bottom:10px}
 .reflcell:nth-child(2) .refltag{color:var(--sky-d)}
 .reflcell:nth-child(3) .refltag{color:#35587d}
-.refltext{font-size:12px;line-height:1.58;color:#2e4156;overflow-wrap:anywhere;white-space:pre-line}
+.refltext{font-size:12.5px;line-height:1.75;color:#2e4156;overflow-wrap:anywhere;white-space:pre-line}
 
 .cardfooter{
   border-top:1px solid #e8eff6;padding:11px 24px;
@@ -426,8 +426,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   .eventcard{break-inside:avoid;margin-bottom:11px}
   .eventhead{padding:13px 16px 8px}
   .eventtitle{font-size:14px;margin:7px 0}
-  .refl{display:grid!important;padding:0 16px 13px;gap:7px}
-  .reflcell{padding:9px}
+  .refl{display:grid!important;padding:0 16px 16px;gap:10px}
+  .reflcell{padding:11px}
   .refltext{font-size:10px}
   .refltag{font-size:8px}
   .daygroup{break-before:auto}
@@ -464,7 +464,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
       <p>Horario, tipo de actividad, nombre y ponente del Congreso NEXT 2026 en tema azul oscuro, con imágenes asignadas como <strong>conferencia_1</strong> en adelante y reflexiones completadas.</p>
       <div class="heroinfo">
         <span>◷ &nbsp; 23–27 noviembre 2026</span>
-        <span>▣ &nbsp; 23 actividades</span>
+        <span>▣ &nbsp; 22 actividades</span>
         <span>◌ &nbsp; Xicotepec, Puebla</span>
       </div>
     </div>
@@ -553,7 +553,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 
 <footer class="footer">
   <div class="outer footerinner">
-    <p>2.º Congreso Internacional NEXT UTXJ 2026 · Tema azul oscuro · Imágenes: <code>conferencia_1</code> a <code>conferencia_23</code>.</p>
+    <p>2.º Congreso Internacional NEXT UTXJ 2026 · Tema azul oscuro · Imágenes: <code>conferencia_1</code> a <code>conferencia_22</code>.</p>
     <span class="footer-tag">UTXJ · 2026</span>
   </div>
 </footer>
@@ -871,16 +871,9 @@ const PROGRAM = [
     goal: "Comprender cómo se diseñan sistemas de apoyo a la decisión que respetan el juicio profesional.",
     conclusion: "El diagnóstico aumentado potencia la observación y el análisis clínico cuando trabaja en equipo con el especialista."
   },
+
   {
-    id: "c15", imgKey: "conferencia_15", kind: "Conferencia Magistral", date: "2026-11-25", time: "13:40",
-    title: "Descifrando el sueño: El impacto de la Inteligencia Artificial en la Apnea Obstructiva",
-    presenter: "Dr. Elías Jesús Ventura Molina",
-    interest: "El uso de técnicas de IA para analizar señales y patrones asociados al sueño y la apnea obstructiva.",
-    goal: "Observar cómo el procesamiento de señales y datos biométricos permite detectar condiciones poco diagnosticadas.",
-    conclusion: "La IA aplicada al análisis del sueño ayuda a identificar patrones relevantes de forma más oportuna."
-  },
-  {
-    id: "c16", imgKey: "conferencia_16", kind: "Taller", date: "2026-11-26", time: "07:00",
+    id: "c15", imgKey: "conferencia_15", kind: "Taller", date: "2026-11-26", time: "07:00",
     title: "Conociendo BigQuery y SQL en la nube",
     presenter: "Ing. Angel Ivan Perez Morales",
     interest: "La agilidad para consultar grandes volúmenes de datos usando SQL sobre una plataforma analítica en la nube.",
@@ -888,7 +881,7 @@ const PROGRAM = [
     conclusion: "Dominar SQL en la nube facilita analizar grandes conjuntos de datos de manera escalable y eficiente."
   },
   {
-    id: "c17", imgKey: "conferencia_17", kind: "Conferencia Magistral", date: "2026-11-27", time: "09:00",
+    id: "c16", imgKey: "conferencia_16", kind: "Conferencia Magistral", date: "2026-11-27", time: "09:00",
     title: "EL FRENÓN",
     presenter: "Duilio Jared Carrillo González",
     interest: "El mensaje directo sobre detenerse a reflexionar, ajustar el rumbo y tomar decisiones con conciencia.",
@@ -896,7 +889,7 @@ const PROGRAM = [
     conclusion: "A veces frenar a tiempo es necesario para corregir dirección y avanzar con mayor claridad."
   },
   {
-    id: "c18", imgKey: "conferencia_18", kind: "Conferencia Magistral", date: "2026-11-27", time: "10:30",
+    id: "c17", imgKey: "conferencia_17", kind: "Conferencia Magistral", date: "2026-11-27", time: "10:30",
     title: "IA- ¿tú sabes ?",
     presenter: "L.S.C.A. Raúl Eduardo Gonzalez Argote",
     interest: "La invitación a cuestionar qué sabemos realmente sobre IA más allá de los titulares o lugares comunes.",
@@ -904,7 +897,7 @@ const PROGRAM = [
     conclusion: "Tener claridad conceptual evita confusiones y mejora la forma de explicar y aplicar la tecnología."
   },
   {
-    id: "c19", imgKey: "conferencia_19", kind: "Conferencia Magistral", date: "2026-11-27", time: "11:10",
+    id: "c18", imgKey: "conferencia_18", kind: "Conferencia Magistral", date: "2026-11-27", time: "11:10",
     title: "Copilotos en el Aula: Código, Algoritmos y el Futuro de la Educación con IA",
     presenter: "Ing. Fernando Alberto Aguilar Cano",
     interest: "Cómo utilizar copilotos en el aprendizaje de programación sin delegar la comprensión de los algoritmos.",
@@ -912,7 +905,7 @@ const PROGRAM = [
     conclusion: "Los copilotos son mejores aliados cuando refuerzan el razonamiento algorítmico en lugar de sustituirlo."
   },
   {
-    id: "c20", imgKey: "conferencia_20", kind: "Conferencia Magistral", date: "2026-11-27", time: "12:45",
+    id: "c19", imgKey: "conferencia_19", kind: "Conferencia Magistral", date: "2026-11-27", time: "12:45",
     title: "¿De qué escuela vienes?",
     presenter: "I.T.I.C Rodolfo J. Cuevas Cabrera",
     interest: "El orgullo de origen y la responsabilidad que implica representar la formación recibida en la UTXJ.",
@@ -920,7 +913,7 @@ const PROGRAM = [
     conclusion: "Nuestro origen académico se refleja en la calidad de nuestro trabajo y en nuestra forma de actuar."
   },
   {
-    id: "c21", imgKey: "conferencia_21", kind: "Conferencia Magistral", date: "2026-11-27", time: "13:30",
+    id: "c20", imgKey: "conferencia_20", kind: "Conferencia Magistral", date: "2026-11-27", time: "13:30",
     title: "Del Código al Dato: Construyendo la Tecnología del Futuro",
     presenter: "Ing. Uriel Arturo Leal Romero",
     interest: "La relación estrecha entre escribir buen código y gestionar adecuadamente los datos que alimentan los sistemas.",
@@ -928,7 +921,7 @@ const PROGRAM = [
     conclusion: "Construir tecnología duradera requiere integrar buen código con una gestión ordenada y confiable de los datos."
   },
   {
-    id: "c22", imgKey: "conferencia_22", kind: "Conferencia Magistral", date: "2026-11-27", time: "14:15",
+    id: "c21", imgKey: "conferencia_21", kind: "Conferencia Magistral", date: "2026-11-27", time: "14:15",
     title: "Más Allá del Producto: Personas, Procesos e Innovación",
     presenter: "I.T.I.C. Edith Calva Pacheco",
     interest: "Cómo la innovación depende de las personas que colaboran y de los procesos que hacen viable un proyecto.",
@@ -936,7 +929,7 @@ const PROGRAM = [
     conclusion: "Un buen producto nace de personas alineadas y procesos claros que sostienen la innovación."
   },
   {
-    id: "c23", imgKey: "conferencia_23", kind: "Conferencia Magistral", date: "2026-11-27", time: "15:00",
+    id: "c22", imgKey: "conferencia_22", kind: "Conferencia Magistral", date: "2026-11-27", time: "15:00",
     title: "Ecosistemas Digitales",
     presenter: "M.B.A. Perla Salcedo Sánchez",
     interest: "La visión integral de cómo plataformas, servicios, usuarios y aliados interactúan dentro de un ecosistema digital.",
