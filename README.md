@@ -20,3 +20,5 @@ Periodo Septiembre -Diciembre 2026
 - [Modelo Entidad-Relación](https://y-a-y-a.github.io/Practica_BND_7B_240765/practica4/Modelo%20ER%20y%20Diccionario/Modelo_ER_Practica04.html)
 
 - [Diccionario de Datos](https://y-a-y-a.github.io/Practica_BND_7B_240765/practica4/Modelo%20ER%20y%20Diccionario/Diccionario_Datos_Practica04.html)
+
+- [Linea del Tiempo](https://y-a-y-a.github.io/Practica_BND_7B_240765/CongresoNEXT26/index.html)
